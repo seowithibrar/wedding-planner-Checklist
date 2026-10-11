@@ -14,7 +14,7 @@ export function getSEOMetadata({ title, description, canonical, image, type = 'w
     : `${title} | Wedding Planning Checklists`;
   
   const canonicalUrl = canonical || siteUrl;
-  const ogImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : `${siteUrl}/og-image.jpg`;
+  const ogImage = image ? (image.startsWith('http') ? image : `${siteUrl}${image}`) : `${siteUrl}/wedding-planning-checklist-hero.jpg`;
 
   return {
     title: fullTitle,

@@ -168,7 +168,7 @@ const displayDate = post.data.updatedDate || 'September 2026';
         src={post.data.heroImage} 
         alt={post.data.heroImageAlt || articleTitle} 
         class="w-full h-auto max-h-[520px] object-cover group-hover:scale-[1.02] transition-transform duration-700" 
-        loading="eager"
+        loading="eager" fetchpriority="high"
       />
     </div>
     {post.data.heroImageAlt && (
