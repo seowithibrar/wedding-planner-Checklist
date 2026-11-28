@@ -1,0 +1,491 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/how-to-plan-a-wedding-timeline.html",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-plan-a-wedding-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/how-to-plan-a-wedding-timeline",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-plan-a-wedding-timeline(?:/)?$"
+    },
+    {
+      "source": "/how-to-plan-wedding-timeline.html",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-plan-wedding-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/how-to-plan-wedding-timeline",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-plan-wedding-timeline(?:/)?$"
+    },
+    {
+      "source": "/blog/how-to-plan-wedding-timeline",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/how-to-plan-wedding-timeline(?:/)?$"
+    },
+    {
+      "source": "/blog/how-to-plan-wedding-timeline.html",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/how-to-plan-wedding-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/blog/how-to-plan-a-wedding-timeline.html",
+      "destination": "/blog/how-to-plan-a-wedding-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/how-to-plan-a-wedding-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/blog/how-to-make-wedding-moodboard",
+      "destination": "/blog/moodboard-layout",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/how-to-make-wedding-moodboard(?:/)?$"
+    },
+    {
+      "source": "/how-to-make-wedding-moodboard",
+      "destination": "/blog/moodboard-layout",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-make-wedding-moodboard(?:/)?$"
+    },
+    {
+      "source": "/how-to-make-wedding-moodboard.html",
+      "destination": "/blog/moodboard-layout",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-make-wedding-moodboard\\.html(?:/)?$"
+    },
+    {
+      "source": "/blog/how-to-make-wedding-moodboard.html",
+      "destination": "/blog/moodboard-layout",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog/how-to-make-wedding-moodboard\\.html(?:/)?$"
+    },
+    {
+      "source": "/18-month-wedding-planning-timeline.html",
+      "destination": "/blog/18-month-wedding-planning-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/18-month-wedding-planning-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/14-month-wedding-timeline.html",
+      "destination": "/blog/14-month-wedding-planning-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/14-month-wedding-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/4-month-wedding-planning-timeline.html",
+      "destination": "/blog/4-month-wedding-planning-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/4-month-wedding-planning-timeline\\.html(?:/)?$"
+    },
+    {
+      "source": "/wedding-outfits.html",
+      "destination": "/blog/wedding-outfits",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/wedding-outfits\\.html(?:/)?$"
+    },
+    {
+      "source": "/pakistani-wedding-outfits.html",
+      "destination": "/blog/pakistani-wedding-outfits",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pakistani-wedding-outfits\\.html(?:/)?$"
+    },
+    {
+      "source": "/hairstyles-for-wedding.html",
+      "destination": "/blog/hairstyles-for-wedding",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/hairstyles-for-wedding\\.html(?:/)?$"
+    },
+    {
+      "source": "/20-tips-for-your-wedding-planning-checklist.html",
+      "destination": "/blog/20-tips-for-your-wedding-planning-checklist",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/20-tips-for-your-wedding-planning-checklist\\.html(?:/)?$"
+    },
+    {
+      "source": "/wedding-planning-checklists.html",
+      "destination": "/blog/the-ultimate-wedding-planning-checklists-guide-for-a-stress-free-wedding",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/wedding-planning-checklists\\.html(?:/)?$"
+    },
+    {
+      "source": "/pakistani-wedding-hairstyles.html",
+      "destination": "/blog/pakistani-wedding-hairstyles",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/pakistani-wedding-hairstyles\\.html(?:/)?$"
+    },
+    {
+      "source": "/indian-wedding-hairstyles-guide.html",
+      "destination": "/blog/indian-wedding-hairstyles-guide",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/indian-wedding-hairstyles-guide\\.html(?:/)?$"
+    },
+    {
+      "source": "/regional-indian-wedding-hairstyles.html",
+      "destination": "/blog/regional-indian-wedding-hairstyles",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/regional-indian-wedding-hairstyles\\.html(?:/)?$"
+    },
+    {
+      "source": "/wedding-budget-tips.html",
+      "destination": "/blog/wedding-budget-tips",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/wedding-budget-tips\\.html(?:/)?$"
+    },
+    {
+      "source": "/perfect-guest-list-guide.html",
+      "destination": "/blog/perfect-guest-list-guide",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/perfect-guest-list-guide\\.html(?:/)?$"
+    },
+    {
+      "source": "/how-to-choose-wedding-venue.html",
+      "destination": "/blog/how-to-choose-wedding-venue",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/how-to-choose-wedding-venue\\.html(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-budget-planner",
+      "destination": "/tools/budget-calculator",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-budget-planner(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-seating-chart-maker",
+      "destination": "/tools/guest-list-manager",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-seating-chart-maker(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-invitation-timeline",
+      "destination": "/tools/wedding-planning-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-invitation-timeline(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-photography-shot-list",
+      "destination": "/checklists/wedding-day-of-timeline-checklist",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-photography-shot-list(?:/)?$"
+    },
+    {
+      "source": "/tools/rehearsal-dinner-planning-guide",
+      "destination": "/checklists/wedding-day-of-timeline-checklist",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/rehearsal-dinner-planning-guide(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-task-generator",
+      "destination": "/tools/wedding-checklist-generator",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-task-generator(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-milestone-tracker",
+      "destination": "/tools/wedding-planning-dashboard",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-milestone-tracker(?:/)?$"
+    },
+    {
+      "source": "/tools/wedding-progress-tracker",
+      "destination": "/tools/wedding-planning-dashboard",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/wedding-progress-tracker(?:/)?$"
+    },
+    {
+      "source": "/tools/daily-wedding-planner",
+      "destination": "/tools/wedding-planning-calendar",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/daily-wedding-planner(?:/)?$"
+    },
+    {
+      "source": "/tools/weekly-wedding-planner",
+      "destination": "/tools/wedding-planning-calendar",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/weekly-wedding-planner(?:/)?$"
+    },
+    {
+      "source": "/tools/monthly-wedding-planner",
+      "destination": "/tools/wedding-planning-calendar",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/monthly-wedding-planner(?:/)?$"
+    },
+    {
+      "source": "/tools/checklist-generator",
+      "destination": "/tools/wedding-checklist-generator",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/checklist-generator(?:/)?$"
+    },
+    {
+      "source": "/tools/planning-timeline",
+      "destination": "/tools/wedding-planning-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/planning-timeline(?:/)?$"
+    },
+    {
+      "source": "/tools/planning-calendar",
+      "destination": "/tools/wedding-planning-calendar",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/planning-calendar(?:/)?$"
+    },
+    {
+      "source": "/tools/planning-dashboard",
+      "destination": "/tools/wedding-planning-dashboard",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/tools/planning-dashboard(?:/)?$"
+    },
+    {
+      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/checklist-generator",
+      "destination": "/:lang/tools/wedding-checklist-generator",
+      "statusCode": 308,
+      "regex": "^(?!/_next)(?:/(ur|hi|es|fr|de|ar))/tools/checklist-generator(?:/)?$"
+    },
+    {
+      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/planning-timeline",
+      "destination": "/:lang/tools/wedding-planning-timeline",
+      "statusCode": 308,
+      "regex": "^(?!/_next)(?:/(ur|hi|es|fr|de|ar))/tools/planning-timeline(?:/)?$"
+    },
+    {
+      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/planning-calendar",
+      "destination": "/:lang/tools/wedding-planning-calendar",
+      "statusCode": 308,
+      "regex": "^(?!/_next)(?:/(ur|hi|es|fr|de|ar))/tools/planning-calendar(?:/)?$"
+    },
+    {
+      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/planning-dashboard",
+      "destination": "/:lang/tools/wedding-planning-dashboard",
+      "statusCode": 308,
+      "regex": "^(?!/_next)(?:/(ur|hi|es|fr|de|ar))/tools/planning-dashboard(?:/)?$"
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/sitemap-index\\.xml(?:/)?$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/blog/[slug]",
+      "regex": "^/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/blog/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/checklists/[slug]",
+      "regex": "^/checklists/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/checklists/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/tools/[tool]",
+      "regex": "^/tools/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtool": "nxtPtool"
+      },
+      "namedRegex": "^/tools/(?<nxtPtool>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]",
+      "regex": "^/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/about-us",
+      "regex": "^/([^/]+?)/about\\-us(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/about\\-us(?:/)?$"
+    },
+    {
+      "page": "/[lang]/blog",
+      "regex": "^/([^/]+?)/blog(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/blog(?:/)?$"
+    },
+    {
+      "page": "/[lang]/blog/[slug]",
+      "regex": "^/([^/]+?)/blog/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/blog/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/checklists/[slug]",
+      "regex": "^/([^/]+?)/checklists/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/checklists/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[lang]/contact",
+      "regex": "^/([^/]+?)/contact(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/contact(?:/)?$"
+    },
+    {
+      "page": "/[lang]/privacy-policy",
+      "regex": "^/([^/]+?)/privacy\\-policy(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/privacy\\-policy(?:/)?$"
+    },
+    {
+      "page": "/[lang]/sitemap",
+      "regex": "^/([^/]+?)/sitemap(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/sitemap(?:/)?$"
+    },
+    {
+      "page": "/[lang]/terms-of-service",
+      "regex": "^/([^/]+?)/terms\\-of\\-service(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/terms\\-of\\-service(?:/)?$"
+    },
+    {
+      "page": "/[lang]/tools/[tool]",
+      "regex": "^/([^/]+?)/tools/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlang": "nxtPlang",
+        "nxtPtool": "nxtPtool"
+      },
+      "namedRegex": "^/(?<nxtPlang>[^/]+?)/tools/(?<nxtPtool>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/about-us",
+      "regex": "^/about\\-us(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/about\\-us(?:/)?$"
+    },
+    {
+      "page": "/blog",
+      "regex": "^/blog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/blog(?:/)?$"
+    },
+    {
+      "page": "/checklists/pakistani-wedding-checklist",
+      "regex": "^/checklists/pakistani\\-wedding\\-checklist(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/checklists/pakistani\\-wedding\\-checklist(?:/)?$"
+    },
+    {
+      "page": "/checklists/wedding-budget-calculator-10k",
+      "regex": "^/checklists/wedding\\-budget\\-calculator\\-10k(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/checklists/wedding\\-budget\\-calculator\\-10k(?:/)?$"
+    },
+    {
+      "page": "/checklists/wedding-budget-calculator-20k",
+      "regex": "^/checklists/wedding\\-budget\\-calculator\\-20k(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/checklists/wedding\\-budget\\-calculator\\-20k(?:/)?$"
+    },
+    {
+      "page": "/contact",
+      "regex": "^/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/contact(?:/)?$"
+    },
+    {
+      "page": "/privacy-policy",
+      "regex": "^/privacy\\-policy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy\\-policy(?:/)?$"
+    },
+    {
+      "page": "/sitemap",
+      "regex": "^/sitemap(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/terms-of-service",
+      "regex": "^/terms\\-of\\-service(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms\\-of\\-service(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
