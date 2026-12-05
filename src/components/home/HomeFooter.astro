@@ -1,0 +1,52 @@
+---
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      ['Home', '/'],
+      ['Wedding Checklists', '/#checklists'],
+      ['Planning Tools', '/#tools'],
+      ['Wedding Guides', '/blog'],
+      ['Templates', '/#templates'],
+      ['Sitemap', '/sitemap']
+    ]
+  },
+  {
+    title: 'Popular Resources',
+    links: [
+      ['12-Month Checklist', '/checklists/12-month-wedding-planning-checklist'],
+      ['6-Month Checklist', '/checklists/6-month-wedding-planning-checklist'],
+      ['Budget Calculator', '/tools/budget-calculator'],
+      ['Guest List Manager', '/tools/guest-list-manager'],
+      ['Venue Guide', '/blog/how-to-choose-wedding-venue']
+    ]
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About Us', '/about-us'],
+      ['Contact Us', '/contact'],
+      ['Privacy Policy', '/privacy-policy'],
+      ['Terms and Conditions', '/terms-of-service']
+    ]
+  }
+];
+---
+
+<footer class="border-t border-[#EAE5DF] bg-[#FAF8F5] text-[#292522]">
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 md:grid-cols-5 lg:px-8">
+    <div class="col-span-2 space-y-3">
+      <p class="hp-serif text-xl font-semibold">Wedding Planning Checklists</p>
+      <p class="max-w-sm text-sm leading-relaxed">Free wedding planning checklists, timelines, online tools and guides to help couples organize their celebration.</p>
+    </div>
+    {columns.map(col => (
+      <nav aria-label={col.title}>
+        <h2 class="!font-sans !text-xs font-semibold uppercase tracking-widest">{col.title}</h2>
+        <ul class="mt-3 text-sm">
+          {col.links.map(([label, href]) => <li><a href={href} class="inline-block py-1.5 hover:text-[#8A5F4B] hover:underline">{label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <p class="border-t border-[#EAE5DF] px-4 py-5 text-center text-xs">© {new Date().getFullYear()} WeddingPlanningChecklists.org. All rights reserved.</p>
+</footer>
