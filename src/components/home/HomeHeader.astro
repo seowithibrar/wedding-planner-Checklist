@@ -1,0 +1,67 @@
+---
+import LanguageSelector from '../layout/LanguageSelector.astro';
+import LanguagePromptBanner from '../layout/LanguagePromptBanner.astro';
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Wedding Checklists', href: '/#checklists' },
+  { label: 'Planning Tools', href: '/#tools' },
+  { label: 'Wedding Guides', href: '/blog' },
+  { label: 'Templates', href: '/#templates' },
+  { label: 'About Us', href: '/about-us' }
+];
+const ctaHref = '/#checklist-tool';
+---
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-[#292522] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+
+<header class="sticky top-0 z-50 border-b border-[#EAE5DF] bg-white">
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex shrink-0 items-center gap-2.5">
+      <img src="/images/home/logo-80.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-lg" />
+      <span class="hp-serif text-[15px] font-semibold leading-tight text-[#292522] sm:text-base">Wedding Planning<br />Checklists</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-5 text-sm font-medium text-[#292522] xl:flex">
+      {links.map(l => <a href={l.href} class="whitespace-nowrap py-2 hover:text-[#8A5F4B]">{l.label}</a>)}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden md:block"><LanguageSelector currentLang="en" /></div>
+      <div class="hidden lg:block"><a href={ctaHref} class="hp-btn hp-btn-primary !min-h-11 !px-4 !text-[13px]">Get Your Free Checklist</a></div>
+      <button id="hp-nav-toggle" type="button" aria-expanded="false" aria-controls="hp-nav" aria-label="Open menu" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#EAE5DF] text-[#292522] xl:hidden">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="hp-nav" aria-label="Mobile" hidden class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-[#EAE5DF] bg-white px-4 pb-5 pt-2 xl:hidden">
+    <ul>
+      {links.map(l => (
+        <li><a href={l.href} class="block border-b border-[#EAE5DF] py-3 text-base font-medium text-[#292522]">{l.label}</a></li>
+      ))}
+    </ul>
+    <div class="mt-4 md:hidden"><LanguageSelector currentLang="en" isMobile={true} /></div>
+    <a href={ctaHref} class="hp-btn hp-btn-primary mt-4 w-full">Get Your Free Checklist</a>
+  </nav>
+</header>
+
+<LanguagePromptBanner />
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('hp-nav-toggle');
+    var nav = document.getElementById('hp-nav');
+    if (!btn || !nav) return;
+    function set(open) {
+      nav.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    btn.addEventListener('click', function () { set(nav.hidden); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !nav.hidden) { set(false); btn.focus(); }
+    });
+  })();
+</script>

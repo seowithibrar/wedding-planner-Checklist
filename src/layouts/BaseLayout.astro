@@ -57,6 +57,7 @@ const hreflangLinks = shouldRenderHreflang ? getHreflangLinks(currentPath) : [];
 <!doctype html>
 <html lang={currentLang} dir={direction} class="scroll-smooth">
   <head>
+    <meta charset="UTF-8" />
     <!-- Google Tag Manager -->
     <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -79,7 +80,6 @@ const hreflangLinks = shouldRenderHreflang ? getHreflangLinks(currentPath) : [];
     <meta name="google-adsense-account" content="ca-pub-1486250311908638" />
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1486250311908638" crossorigin="anonymous"></script>
 
-    <meta charset="UTF-8" />
     <meta name="google-site-verification" content="HJSSJg6QdsmjvAnJA7IyDTThTiUjUa05IN-KsvdkTsI" />
     <meta name="profiton-domain-verification" content="0f08c6a84d24ce22a907cba1ea30222a254aaef23b34cf8911ccdea1250784f6" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -130,6 +130,7 @@ const hreflangLinks = shouldRenderHreflang ? getHreflangLinks(currentPath) : [];
     {schemaScript && (
       <script type="application/ld+json" set:html={schemaScript} />
     )}
+    <slot name="head" />
   </head>
   <body class="bg-[#FAFAFA] text-[#1A1A1A] antialiased selection:bg-[#FCECF0] selection:text-[#1A1A1A] font-sans">
     <!-- Google Tag Manager (noscript) -->
