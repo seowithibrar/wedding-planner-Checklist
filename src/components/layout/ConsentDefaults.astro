@@ -1,0 +1,33 @@
+---
+// Google Consent Mode defaults. Must run before Tag Manager, gtag and AdSense.
+---
+
+<script is:inline>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    function state(analytics, marketing) {
+      var ads = marketing ? 'granted' : 'denied';
+      return {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads
+      };
+    }
+
+    // EEA, UK and Switzerland: nothing is allowed until the visitor agrees
+    var strict = state(false, false);
+    strict.region = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+    gtag('consent', 'default', strict);
+    gtag('consent', 'default', state(true, true));
+
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('wpc_cookie_consent')); } catch (e) {}
+    if (saved) {
+      gtag('consent', 'update', state(saved.analytics, saved.marketing));
+      if (!saved.marketing) (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;
+    }
+    window.wpcConsentState = state;
+  })();
+</script>

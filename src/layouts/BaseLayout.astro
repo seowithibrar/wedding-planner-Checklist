@@ -3,6 +3,9 @@ import '../styles/global.css';
 import { getSEOMetadata } from '../lib/seo';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, type SupportedLanguage } from '../i18n/config';
 import { getLangFromPath, getHreflangLinks, stripLangPrefix, SITE_URL } from '../i18n/utils';
+import { translatedLanguages } from '../i18n/translated';
+import ConsentDefaults from '../components/layout/ConsentDefaults.astro';
+import CookieConsent from '../components/layout/CookieConsent.astro';
 
 export interface Props {
   title: string;
@@ -49,15 +52,22 @@ if (currentLang !== DEFAULT_LANGUAGE && finalCanonical.startsWith(SITE_URL)) {
 
 const seo = getSEOMetadata({ title, description, canonical: finalCanonical, image, type, titleIsFinal });
 
-// Generate reciprocal hreflang links only for indexable pages
-const shouldRenderHreflang = !noindex && cleanPath !== '/404';
-const hreflangLinks = shouldRenderHreflang ? getHreflangLinks(currentPath) : [];
+// Localized pages that still show English text stay out of search
+const languages = translatedLanguages(cleanPath);
+const hideFromSearch = noindex || (currentLang !== DEFAULT_LANGUAGE && !languages.includes(currentLang));
+
+// Generate reciprocal hreflang links only between indexable pages
+const shouldRenderHreflang = !hideFromSearch && cleanPath !== '/404' && languages.length > 0;
+const hreflangLinks = shouldRenderHreflang
+  ? getHreflangLinks(currentPath).filter((item) => ['en', 'x-default', ...languages].includes(item.lang))
+  : [];
 ---
 
 <!doctype html>
 <html lang={currentLang} dir={direction} class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <ConsentDefaults />
     <!-- Google Tag Manager -->
     <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -85,7 +95,7 @@ const hreflangLinks = shouldRenderHreflang ? getHreflangLinks(currentPath) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {hideFromSearch && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={seo.canonicalUrl} />
     <link rel="icon" type="image/png" href="/favicon.png" />
 
@@ -138,5 +148,6 @@ const hreflangLinks = shouldRenderHreflang ? getHreflangLinks(currentPath) : [];
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <slot />
+    <CookieConsent />
   </body>
 </html>

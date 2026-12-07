@@ -1,0 +1,47 @@
+---
+// Messages are delivered by FormSubmit to the site inbox.
+const email = 'weddingplannerchecklist83@gmail.com';
+const returnUrl = new URL(`${Astro.url.pathname.replace(/\/$/, '')}?sent=1`, 'https://www.weddingplanningchecklists.org').href;
+
+const label = 'block text-xs font-bold uppercase text-[#B76E79] mb-2';
+const field = 'w-full p-4 border border-slate-200 rounded-2xl outline-none focus:border-[#B76E79] text-sm';
+---
+
+<p id="contact-sent" class="max-w-xl mx-auto p-4 rounded-2xl bg-[#FCECF0] text-sm font-semibold text-center" role="status" hidden>
+  Thank you. Your message has been sent.
+</p>
+
+<form action={`https://formsubmit.co/${email}`} method="POST" class="bg-white p-8 sm:p-10 rounded-3xl border border-[#F3E8EA] shadow-sm space-y-6 max-w-xl mx-auto">
+  <input type="hidden" name="_subject" value="New message from weddingplanningchecklists.org" />
+  <input type="hidden" name="_next" value={returnUrl} />
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+  <div>
+    <label for="contact-name" class={label}>Your Name</label>
+    <input id="contact-name" name="name" type="text" placeholder="Jane Doe" required class={field} />
+  </div>
+  <div>
+    <label for="contact-email" class={label}>Your Email</label>
+    <input id="contact-email" name="email" type="email" placeholder="jane@example.com" required class={field} />
+  </div>
+  <div>
+    <label for="contact-message" class={label}>Message</label>
+    <textarea id="contact-message" name="message" rows="5" placeholder="How can we help you?" required class={field}></textarea>
+  </div>
+  <button type="submit" class="w-full bg-[#1A1A1A] hover:bg-[#B76E79] text-white p-4 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all shadow-md">
+    Send Message
+  </button>
+  <p class="text-xs text-slate-500 text-center">
+    Your name, email and message are sent to us through FormSubmit and used only to reply to you.
+    <a href="/privacy-policy" class="underline">Privacy Policy</a>
+  </p>
+</form>
+
+<p class="text-sm text-slate-600 text-center">
+  Or email us at <a href={`mailto:${email}`} class="text-[#B45309] font-semibold underline">{email}</a>
+</p>
+
+<script is:inline>
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    document.getElementById('contact-sent').hidden = false;
+  }
+</script>
