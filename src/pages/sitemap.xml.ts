@@ -1,127 +1,83 @@
 import type { APIRoute } from 'astro';
-import { NON_DEFAULT_LANGUAGES, SUPPORTED_LANGUAGES } from '../i18n/config';
-
-interface SitemapEntry {
-  path: string;
-  changefreq: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
-  priority: string;
-  lastmod: string;
-}
+import { getCollection } from 'astro:content';
+import checklistsData from '../data/categorized-checklists.json';
+import { NON_DEFAULT_LANGUAGES } from '../i18n/config';
 
 const siteUrl = 'https://www.weddingplanningchecklists.org';
-const lastmod = '2026-09-22';
+const allLanguages: readonly string[] = NON_DEFAULT_LANGUAGES;
 
-const entries: SitemapEntry[] = [
-  // CORE PAGES
-  { path: '', changefreq: 'weekly', priority: '1.0', lastmod },
-  { path: '/blog', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/sitemap', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/about-us', changefreq: 'monthly', priority: '0.5', lastmod },
-  { path: '/contact', changefreq: 'monthly', priority: '0.5', lastmod },
-  { path: '/privacy-policy', changefreq: 'yearly', priority: '0.3', lastmod },
-  { path: '/terms-of-service', changefreq: 'yearly', priority: '0.3', lastmod },
+// English pages are picked up automatically: fixed .astro pages, checklists and blog posts.
+const staticPaths = Object.keys(import.meta.glob('./**/*.astro'))
+  .filter((file) => !file.includes('[') && !file.endsWith('404.astro'))
+  .map((file) => file.slice(1).replace(/\.astro$/, '').replace(/\/index$/, ''));
 
-  // INTERACTIVE PLANNING TOOLS (8 Core Tools)
-  { path: '/tools/budget-calculator', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/tools/timeline-generator', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/tools/guest-list-manager', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/tools/wedding-checklist-generator', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/tools/wedding-planning-timeline', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/tools/wedding-planning-calendar', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/tools/wedding-countdown', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/tools/wedding-planning-dashboard', changefreq: 'weekly', priority: '0.9', lastmod },
+// Translated URLs are listed only where the page text is really translated.
+// Add a path here once its translation is finished.
+const translated: Record<string, readonly string[]> = Object.fromEntries(
+  [
+    '',
+    '/about-us',
+    '/contact',
+    '/blog/20-tips-for-your-wedding-planning-checklist',
+    '/checklists/indian-wedding-checklist',
+    '/checklists/pakistani-wedding-checklist',
+    '/checklists/wedding-budget-calculator-10k',
+    '/checklists/wedding-budget-calculator-20k',
+    '/checklists/wedding-budget-calculator-30k',
+    '/checklists/wedding-budget-calculator-50k',
+    '/tools/guest-list-manager',
+    '/tools/timeline-generator',
+    '/tools/wedding-checklist-generator',
+    '/tools/wedding-countdown',
+    '/tools/wedding-planning-calendar',
+    '/tools/wedding-planning-dashboard',
+    '/tools/wedding-planning-timeline',
+  ].map((path) => [path, allLanguages]),
+);
+translated['/tools/budget-calculator'] = ['ur', 'hi', 'es', 'fr'];
 
-  // WEDDING PLANNING CHECKLISTS
-  { path: '/checklists/12-month-wedding-planning-checklist', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/checklists/18-month-wedding-planning-checklist', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/checklists/6-month-wedding-planning-checklist', changefreq: 'weekly', priority: '0.9', lastmod: '2026-10-03' },
-  { path: '/checklists/3-month-wedding-planning-checklist', changefreq: 'weekly', priority: '0.9', lastmod: '2026-10-06' },
-  { path: '/checklists/wedding-budget-calculator-10k', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-budget-calculator-20k', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-budget-calculator-30k', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-08' },
-  { path: '/checklists/wedding-budget-calculator-50k', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-10' },
-  { path: '/checklists/pakistani-wedding-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/indian-wedding-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/destination-wedding-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/backyard-wedding-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/intimate-small-wedding-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/bridal-emergency-kit-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-day-of-timeline-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-guest-list-organizer', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-vendor-booking-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-reception-planning-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/wedding-decor-flowers-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/checklists/printable-wedding-planning-checklist', changefreq: 'weekly', priority: '0.8', lastmod },
+function urlNode(loc: string, priority: string, alternates: string, lastmod?: string): string {
+  return `  <url>
+    <loc>${loc}</loc>${alternates}
+    <changefreq>weekly</changefreq>
+    <priority>${priority}</priority>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}
+  </url>`;
+}
 
-  // BLOG ARTICLES & TIMELINE GUIDES
-  { path: '/blog/18-month-wedding-planning-timeline', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/blog/14-month-wedding-planning-timeline', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/blog/how-to-plan-a-wedding-timeline', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/blog/the-ultimate-wedding-planning-checklists-guide-for-a-stress-free-wedding', changefreq: 'weekly', priority: '0.9', lastmod },
-  { path: '/blog/20-tips-for-your-wedding-planning-checklist', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-19' },
-  { path: '/blog/how-to-choose-wedding-venue', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/wedding-budget-tips', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/perfect-guest-list-guide', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/wedding-outfits', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/pakistani-wedding-outfits', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/hairstyles-for-wedding', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/pakistani-wedding-hairstyles', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/indian-wedding-hairstyles-guide', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/wedding-nail-designs', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-21' },
-  { path: '/blog/regional-indian-wedding-hairstyles', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/moodboard-layout', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-19' },
-  { path: '/blog/4-month-wedding-planning-timeline', changefreq: 'weekly', priority: '0.8', lastmod },
-  { path: '/blog/wedding-photography-poses-for-beginners', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-12' },
-  { path: '/blog/christmas-wedding-planning-checklist', changefreq: 'weekly', priority: '0.8', lastmod: '2026-10-21' }
-];
-
-function buildAlternatesXml(path: string): string {
+function alternatesXml(path: string): string {
+  const languages = translated[path];
+  if (!languages) return '';
   const enUrl = `${siteUrl}${path || '/'}`;
-  const lines: string[] = [];
-
-  // Default English
-  lines.push(`    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>`);
-
-  // Localized languages
-  for (const lang of NON_DEFAULT_LANGUAGES) {
-    const locUrl = `${siteUrl}/${lang}${path}`;
-    lines.push(`    <xhtml:link rel="alternate" hreflang="${lang}" href="${locUrl}"/>`);
-  }
-
-  // x-default
-  lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>`);
-
-  return lines.join('\n');
+  return [
+    ['en', enUrl],
+    ...languages.map((lang) => [lang, `${siteUrl}/${lang}${path}`]),
+    ['x-default', enUrl],
+  ]
+    .map(([lang, href]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`)
+    .join('');
 }
 
 export const GET: APIRoute = async () => {
-  const urlNodes: string[] = [];
+  const posts = await getCollection('blog');
+  const lastmods = new Map<string, string | undefined>(staticPaths.map((path) => [path, undefined]));
 
-  // 1. Generate English entries
-  for (const entry of entries) {
-    const loc = `${siteUrl}${entry.path || '/'}`;
-    const alternates = buildAlternatesXml(entry.path);
-    urlNodes.push(`  <url>
-    <loc>${loc}</loc>
-${alternates}
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
-    <lastmod>${entry.lastmod}</lastmod>
-  </url>`);
+  for (const post of posts) {
+    const slug = post.data.slug || post.id.replace(/\.(md|mdx)$/, '');
+    const date = post.data.dateModified || post.data.pubDate?.toISOString();
+    lastmods.set(`/blog/${slug}`, date?.slice(0, 10));
   }
 
-  // 2. Generate Localized entries for non-default languages
-  for (const lang of NON_DEFAULT_LANGUAGES) {
-    for (const entry of entries) {
-      const loc = `${siteUrl}/${lang}${entry.path}`;
-      const alternates = buildAlternatesXml(entry.path);
-      urlNodes.push(`  <url>
-    <loc>${loc}</loc>
-${alternates}
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${(parseFloat(entry.priority) * 0.9).toFixed(1)}</priority>
-    <lastmod>${entry.lastmod}</lastmod>
-  </url>`);
+  for (const item of checklistsData.checklists) {
+    lastmods.set(`/checklists/${item.slug}`, undefined);
+  }
+
+  const urlNodes: string[] = [];
+  for (const path of [...lastmods.keys()].sort()) {
+    const alternates = alternatesXml(path);
+    const lastmod = lastmods.get(path);
+    urlNodes.push(urlNode(`${siteUrl}${path || '/'}`, path ? '0.8' : '1.0', alternates, lastmod));
+    for (const lang of translated[path] ?? []) {
+      urlNodes.push(urlNode(`${siteUrl}/${lang}${path}`, '0.7', alternates, lastmod));
     }
   }
 
