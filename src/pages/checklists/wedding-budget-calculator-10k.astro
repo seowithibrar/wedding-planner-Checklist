@@ -1,4 +1,5 @@
 ---
+import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
@@ -51,8 +52,7 @@ const articleSchema = {
   'description': 'See exactly how to split a $10,000 wedding budget by category, plus guest-count guidance and money-saving tips for 2026 weddings.',
   'image': 'https://www.weddingplanningchecklists.org/10k-wedding-budget-checklist-flatlay.jpg',
   'author': {
-    '@type': 'Person',
-    'name': 'Sarah Jenkins'
+    '@type': 'Organization', 'name': 'Wedding Planning Checklists Team'
   },
   'publisher': {
     '@type': 'Organization',
@@ -185,8 +185,8 @@ const relatedChecklists = checklistsData.checklists.filter(c => c.slug !== 'wedd
       <!-- 5. Author & Date Meta -->
       <div class="flex items-center justify-center gap-2 sm:gap-4 flex-wrap text-xs text-slate-500 font-medium pt-2">
         <span class="inline-flex items-center gap-2">
-          <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#B76E79] to-[#a25d66] text-white flex items-center justify-center text-[10px] font-bold shadow-sm">SJ</div>
-          By <strong class="text-[#1A1A1A]">Sarah Jenkins</strong>
+          <img src="/images/authors/emily-carter.webp" alt="" width="28" height="28" class="w-7 h-7 rounded-full object-cover" />
+          By <strong class="text-[#1A1A1A]"><a href="/about-us#author" class="hover:underline">Emily Carter</a></strong>
         </span>
         <span class="text-slate-300">|</span>
         <span class="inline-flex items-center gap-1">
@@ -642,26 +642,7 @@ const relatedChecklists = checklistsData.checklists.filter(c => c.slug !== 'wedd
       </section>
 
       <!-- ═══ AUTHOR BOX ═══ -->
-      <section id="author" class="bg-white border border-[#F3E8EA] p-6 sm:p-8 rounded-2xl shadow-sm relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B76E79] via-[#D4AF37] to-[#B76E79]"></div>
-        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pt-2">
-          <div class="shrink-0">
-            <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#FCECF0] shadow-sm bg-gradient-to-br from-[#B76E79] to-[#a25d66] text-white flex items-center justify-center font-bold text-2xl" style="font-family: 'Playfair Display', serif;">
-              SJ
-            </div>
-          </div>
-          <div class="space-y-2 text-center sm:text-left">
-            <h3 class="font-bold text-lg text-[#1A1A1A]">Written by Sarah Jenkins</h3>
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="text-[10px] font-bold text-white bg-gradient-to-r from-[#B76E79] to-[#a25d66] px-3 py-1 rounded-full uppercase tracking-wider">Certified Wedding Planner</span>
-              <span class="text-[10px] font-bold text-[#D4AF37] bg-[#D4AF37]/10 px-3 py-1 rounded-full uppercase tracking-wider">Budget Specialist</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed max-w-lg">
-              Sarah Jenkins has guided hundreds of couples through transparent, stress-free wedding planning. Specializing in intimate celebrations and budget allocation, she provides practical tools so couples can host beautiful weddings debt-free.
-            </p>
-          </div>
-        </div>
-      </section>
+      <AuthorBio />
 
       <!-- ═══ RELATED CHECKLISTS GRID ═══ -->
       <section class="pt-10 border-t border-[#F3E8EA] space-y-6">

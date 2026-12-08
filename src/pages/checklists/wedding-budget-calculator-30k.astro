@@ -1,4 +1,5 @@
 ---
+import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
@@ -58,7 +59,7 @@ const schema = JSON.stringify({
       headline: '$30,000 Budget Wedding Planning Checklist',
       description: seoDescription,
       image: heroImage,
-      author: { '@type': 'Person', name: 'Sarah Jenkins' },
+      author: { '@type': 'Organization', 'name': 'Wedding Planning Checklists Team' },
       publisher: {
         '@type': 'Organization',
         name: 'WeddingPlanningChecklists.org',
@@ -143,8 +144,8 @@ const tocItems = [
       </p>
       <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500">
         <span class="inline-flex items-center gap-2">
-          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#B76E79] text-[10px] font-bold text-white">SJ</span>
-          By <strong class="text-[#1A1A1A]">Sarah Jenkins</strong>
+          <img src="/images/authors/emily-carter.webp" alt="" width="28" height="28" class="w-7 h-7 rounded-full object-cover" />
+          By <strong class="text-[#1A1A1A]"><a href="/about-us#author" class="hover:underline">Emily Carter</a></strong>
         </span>
         <span aria-hidden="true" class="text-slate-300">|</span>
         <span>Updated: October 8, 2026</span>
@@ -497,10 +498,7 @@ const tocItems = [
             <li><a href="/blog/wedding-budget-tips">Wedding budget tips</a></li>
           </ul>
         </section>
-        <section class="mt-8 rounded-2xl border border-[#F3E8EA] bg-slate-50 p-5" aria-label="Article author">
-          <p class="mb-1 text-xs font-bold uppercase tracking-wider text-[#B76E79]">Written by</p>
-          <p class="mb-0 text-sm font-semibold text-[#1A1A1A]">Sarah Jenkins · WeddingPlanningChecklists.org</p>
-        </section>
+        <div class="mt-8"><AuthorBio /></div>
       </article>
 
       <aside class="space-y-5 lg:sticky lg:top-6 lg:self-start">

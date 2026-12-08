@@ -1,4 +1,5 @@
 ---
+import AuthorBio from './AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../layout/Header.astro';
 import Footer from '../layout/Footer.astro';
@@ -131,8 +132,8 @@ const combinedSchema = JSON.stringify({
       <!-- Authorship & Date Meta -->
       <div class="flex items-center gap-4 text-xs font-medium text-slate-500 pt-2">
         <span class="inline-flex items-center gap-2">
-          <div class="w-6 h-6 rounded-full bg-[#B76E79] text-white flex items-center justify-center font-bold text-[9px]">{checklist.author === 'Wedding Planning Checklists Team' ? 'W' : 'SJ'}</div>
-          {common.ui.by} <strong class="text-[#1A1A1A]">{checklist.author || 'Sarah Jenkins'}</strong>
+          <img src="/images/authors/emily-carter.webp" alt="" width="24" height="24" class="w-6 h-6 rounded-full object-cover" />
+          {common.ui.by} <strong class="text-[#1A1A1A]"><a href="/about-us#author" class="hover:underline">Emily Carter</a></strong>
         </span>
         <span class="text-slate-300">|</span>
         <span>{common.ui.updated}: {checklist.updatedDate || 'September 6, 2026'}</span>
@@ -440,6 +441,7 @@ const combinedSchema = JSON.stringify({
           </>
         )}
 
+        <AuthorBio />
       </article>
 
       <!-- Sidebar Column -->

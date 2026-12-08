@@ -1,4 +1,5 @@
 ---
+import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
@@ -123,8 +124,8 @@ const tocItems = [
         </h1>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-500">
           <span class="inline-flex items-center gap-2">
-            <span aria-hidden="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#B76E79] text-xs font-bold text-white">W</span>
-            <span>Wedding Planning Checklists Team</span>
+            <img src="/images/authors/emily-carter.webp" alt="" width="32" height="32" class="w-8 h-8 rounded-full object-cover" />
+            <a href="/about-us#author" class="font-semibold text-[#1A1A1A] hover:underline">Emily Carter</a>
           </span>
           <span aria-hidden="true">·</span>
           <span>Updated <time datetime={updatedDate}>October 15, 2026</time></span>
@@ -282,13 +283,7 @@ const tocItems = [
           <p class="rounded-2xl bg-[#1A1A1A] p-5 font-medium leading-relaxed text-white">Next step: open the <a class="font-bold text-[#F4C5CD] underline" href="/tools/wedding-planning-dashboard">Wedding Planning Dashboard</a>, load this Indian wedding planning checklist, and set your first three tasks for this week.</p>
         </section>
 
-        <aside aria-label="About the author" class="flex items-center gap-4 rounded-2xl border border-[#F3E8EA] bg-[#FAFAFA] p-5">
-          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#B76E79] text-lg font-bold text-white">W</span>
-          <div>
-            <p class="font-bold text-[#1A1A1A]">Wedding Planning Checklists Team</p>
-            <p class="text-sm text-slate-600">Wedding planning resources and checklists from WeddingPlanningChecklists.org.</p>
-          </div>
-        </aside>
+        <AuthorBio />
       </article>
 
       <aside class="space-y-6 lg:sticky lg:top-24 lg:self-start">

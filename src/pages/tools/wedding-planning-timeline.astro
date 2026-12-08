@@ -1,4 +1,5 @@
 ---
+import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
@@ -769,26 +770,7 @@ const combinedSchema = JSON.stringify({
         </div>
 
         <!-- Author Box -->
-        <section id="author" class="bg-white border border-[#F3E8EA] p-6 sm:p-8 rounded-2xl shadow-sm relative overflow-hidden">
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B76E79] via-[#D4AF37] to-[#B76E79]"></div>
-          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pt-2">
-            <div class="shrink-0">
-              <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#FCECF0] shadow-sm bg-gradient-to-br from-[#B76E79] to-[#a25d66] text-white flex items-center justify-center font-bold text-2xl" style="font-family: 'Playfair Display', serif;">
-                SJ
-              </div>
-            </div>
-            <div class="space-y-2 text-center sm:text-left">
-              <h3 class="font-bold text-lg text-[#1A1A1A]">Written by Sarah Jenkins</h3>
-              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <span class="text-[10px] font-bold text-white bg-gradient-to-r from-[#B76E79] to-[#a25d66] px-3 py-1 rounded-full uppercase tracking-wider">Certified Wedding Planner</span>
-                <span class="text-[10px] font-bold text-[#D4AF37] bg-[#D4AF37]/10 px-3 py-1 rounded-full uppercase tracking-wider">Event Logistics Specialist</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed max-w-lg">
-                Sarah Jenkins has coordinated over 350 weddings across boutique estates, ballroom venues, and private residences. Her month-by-month planning frameworks prioritize realistic vendor booking windows, budget discipline, and transparent task delegation to ensure couples reach their wedding day calm, on schedule, and confident.
-              </p>
-            </div>
-          </div>
-        </section>
+        <AuthorBio />
 
         <!-- Section 8: Start Your Wedding Planning Timeline Today (CTA) -->
         <div id="start-timeline-today" class="bg-gradient-to-br from-[#1A1A1A] via-slate-900 to-[#2d2d2d] text-white p-8 sm:p-12 rounded-3xl text-center space-y-6 shadow-2xl relative overflow-hidden scroll-mt-20">

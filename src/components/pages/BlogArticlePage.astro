@@ -1,4 +1,5 @@
 ---
+import AuthorBio from './AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../layout/Header.astro';
 import Footer from '../layout/Footer.astro';
@@ -162,7 +163,7 @@ const displayDate = articleData.updatedDate || 'September 2026';
       <div class="flex items-center justify-center gap-2 sm:gap-4 flex-wrap text-xs text-slate-500 font-medium">
         <span class="inline-flex items-center gap-2">
           <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#B76E79] to-[#a25d66] text-white flex items-center justify-center text-[10px] font-bold shadow-sm">W</div>
-          {common.ui.by} <strong class="text-[#1A1A1A]">{articleData.author}</strong>
+          {common.ui.by} <strong class="text-[#1A1A1A]"><a href="/about-us#author" class="hover:underline">Emily Carter</a></strong>
         </span>
         <span class="text-slate-300">|</span>
         <span class="inline-flex items-center gap-1">
@@ -357,25 +358,7 @@ const displayDate = articleData.updatedDate || 'September 2026';
       )}
 
       <!-- ═══ AUTHOR BOX ═══ -->
-      <section id="author" class="bg-white border border-[#F3E8EA] p-6 sm:p-8 rounded-2xl shadow-sm relative overflow-hidden">
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B76E79] via-[#D4AF37] to-[#B76E79]"></div>
-        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 pt-2">
-          <div class="shrink-0">
-            <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-[#FCECF0] shadow-sm bg-gradient-to-br from-[#B76E79] to-[#a25d66] text-white flex items-center justify-center font-bold text-2xl" style="font-family: 'Playfair Display', serif;">
-              W
-            </div>
-          </div>
-          <div class="space-y-2 text-center sm:text-left rtl:sm:text-right">
-            <h3 class="font-bold text-lg text-[#1A1A1A]">{articleData.author}</h3>
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <span class="text-[10px] font-bold text-white bg-gradient-to-r from-[#B76E79] to-[#a25d66] px-3 py-1 rounded-full uppercase tracking-wider">Wedding Planning Resources</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed max-w-lg">
-              The Wedding Planning Checklists Team creates checklists, timelines, budget tools, and cultural planning resources to help couples organize their wedding.
-            </p>
-          </div>
-        </div>
-      </section>
+      <AuthorBio />
 
       <!-- ═══ RELATED ARTICLES GRID ═══ -->
       {articleData.relatedLinks && articleData.relatedLinks.length > 0 ? (

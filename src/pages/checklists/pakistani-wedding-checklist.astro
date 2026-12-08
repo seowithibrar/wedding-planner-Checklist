@@ -1,4 +1,5 @@
 ---
+import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
@@ -20,8 +21,7 @@ const fullSchemaGraph = {
       'headline': 'Pakistani & Muslim Multi-Day Wedding Checklist',
       'description': 'A step-by-step Pakistani wedding checklist covering Dholki, Mayun, Mehndi, Baraat, Nikkah, and Walima.',
       'author': {
-        '@type': 'Person',
-        'name': 'Sarah Jenkins'
+        '@type': 'Organization', 'name': 'Wedding Planning Checklists Team'
       },
       'publisher': {
         '@type': 'Organization',
@@ -245,12 +245,10 @@ const relatedChecklists = checklistsData.checklists
       <!-- Meta byline -->
       <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#78716C] pb-6 border-b border-[#FDE68A]/60">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-full bg-[#B45309] text-white flex items-center justify-center font-bold text-xs shadow-sm">
-            SJ
-          </div>
+          <img src="/images/authors/emily-carter.webp" alt="" width="32" height="32" class="w-8 h-8 rounded-full object-cover" />
           <div>
-            <span class="font-medium text-[#1C1917]">Sarah Jenkins</span>
-            <span class="text-[#A8A29E] block text-[11px]">Senior Wedding Planning Editor</span>
+            <span class="font-medium text-[#1C1917]"><a href="/about-us#author" class="hover:underline">Emily Carter</a></span>
+            <span class="text-[#A8A29E] block text-[11px]">Wedding Planning Editor</span>
           </div>
         </div>
         <span class="text-[#D6D3D1]">•</span>
@@ -993,6 +991,7 @@ const relatedChecklists = checklistsData.checklists
           </div>
         </section>
 
+        <AuthorBio />
       </article>
     </div>
   </main>
