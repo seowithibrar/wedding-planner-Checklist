@@ -1,4 +1,5 @@
 ---
+import { AUTHOR_SCHEMA } from '../../lib/author';
 import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
@@ -59,7 +60,7 @@ const schema = JSON.stringify({
       headline: '$30,000 Budget Wedding Planning Checklist',
       description: seoDescription,
       image: heroImage,
-      author: { '@type': 'Organization', 'name': 'Wedding Planning Checklists Team' },
+      author: AUTHOR_SCHEMA,
       publisher: {
         '@type': 'Organization',
         name: 'WeddingPlanningChecklists.org',

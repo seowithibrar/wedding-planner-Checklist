@@ -1,3 +1,5 @@
+import { AUTHOR_SCHEMA } from './author';
+
 export function generateArticleSchema(article: {
   title: string;
   description: string;
@@ -7,6 +9,7 @@ export function generateArticleSchema(article: {
   about?: string[];
   datePublished?: string;
   dateModified?: string;
+  /** @deprecated the author is always the site author (see lib/author.ts) */
   authorName?: string;
 }) {
   const imageUrl = article.image.startsWith('http')
@@ -26,11 +29,7 @@ export function generateArticleSchema(article: {
     image: imageUrl,
     inLanguage: article.inLanguage || 'en',
     ...(article.about ? { about: article.about } : {}),
-    author: {
-      '@type': 'Organization',
-      name: article.authorName || 'Wedding Planning Checklists Team',
-      url: 'https://www.weddingplanningchecklists.org/about-us'
-    },
+    author: AUTHOR_SCHEMA,
     publisher: {
       '@type': 'Organization',
       name: 'WeddingPlanningChecklists.org',

@@ -1,4 +1,5 @@
 ---
+import { AUTHOR_SCHEMA } from '../../lib/author';
 import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
@@ -53,9 +54,7 @@ const schemaData = {
       'headline': '$20,000 Wedding Budget Checklist: Complete Breakdown for 75-100 Guests (2026)',
       'description': 'Balanced budget breakdown template for a 75-100 guest wedding with professional vendors.',
       'image': 'https://www.weddingplanningchecklists.org/20k-wedding-budget-overview.jpg',
-      'author': {
-        '@type': 'Organization', 'name': 'Wedding Planning Checklists Team'
-      },
+      'author': AUTHOR_SCHEMA,
       'publisher': {
         '@type': 'Organization',
         'name': 'WeddingPlanningChecklists.org',

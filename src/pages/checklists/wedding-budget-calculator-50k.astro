@@ -1,4 +1,5 @@
 ---
+import { AUTHOR_SCHEMA } from '../../lib/author';
 import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
@@ -71,11 +72,7 @@ const schema = JSON.stringify({
       image: new URL(heroImage, 'https://www.weddingplanningchecklists.org').toString(),
       mainEntityOfPage: canonical,
       inLanguage: 'en',
-      author: {
-        '@type': 'Organization',
-        name: 'WeddingPlanningChecklists.org',
-        url: 'https://www.weddingplanningchecklists.org/'
-      },
+      author: AUTHOR_SCHEMA,
       publisher: {
         '@type': 'Organization',
         name: 'WeddingPlanningChecklists.org',

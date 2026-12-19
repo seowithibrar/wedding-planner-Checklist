@@ -42,7 +42,6 @@ const articleSchema = generateArticleSchema({
   description: articleDescription,
   url: canonicalUrl,
   image: articleData.heroImage,
-  authorName: articleData.author,
   dateModified: articleData.dateModified,
   datePublished: articleData.pubDate ? articleData.pubDate.toISOString().split('T')[0] : undefined,
   inLanguage: currentLang,

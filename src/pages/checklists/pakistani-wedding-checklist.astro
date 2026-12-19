@@ -1,4 +1,5 @@
 ---
+import { AUTHOR_SCHEMA } from '../../lib/author';
 import AuthorBio from '../../components/pages/AuthorBio.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
@@ -20,9 +21,7 @@ const fullSchemaGraph = {
       '@id': 'https://www.weddingplanningchecklists.org/checklists/pakistani-wedding-checklist#article',
       'headline': 'Pakistani & Muslim Multi-Day Wedding Checklist',
       'description': 'A step-by-step Pakistani wedding checklist covering Dholki, Mayun, Mehndi, Baraat, Nikkah, and Walima.',
-      'author': {
-        '@type': 'Organization', 'name': 'Wedding Planning Checklists Team'
-      },
+      'author': AUTHOR_SCHEMA,
       'publisher': {
         '@type': 'Organization',
         'name': 'WeddingPlanningChecklists.org',

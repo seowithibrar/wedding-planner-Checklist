@@ -19,7 +19,7 @@ const blogSchema = z.object({
     dateModified: z.string().optional(),
     category: z.string(),
     readTime: z.string(),
-    author: z.string().default('Wedding Planning Checklists Team'),
+    author: z.string().default('Emily Carter'),
     heroImage: z.string({ required_error: "Blog post heroImage is required." }).min(1, "heroImage path cannot be empty."),
     heroImageAlt: z.string().optional(),
     featured: z.boolean().default(false),
