@@ -380,18 +380,19 @@
     {
       "slug": "destination-wedding-checklist",
       "title": "Destination Wedding Planning Checklist",
+      "seoTitle": "Destination Wedding Checklist: Timeline, Legal & Travel",
       "category": "Style",
       "description": "Travel-focused checklist for international venues, guest travel logistics, and legal marriage requirements.",
       "badge": "Travel & Resort",
       "icon": "✈️",
       "targetStyle": "Destination",
-      "summary": "Plan a stress-free wedding abroad with guest travel itineraries, resort room blocks, and local marriage laws.",
+      "summary": "A destination wedding planning checklist with a timeline from 12+ months out to wedding week, covering marriage rules, guest travel, budget and packing.",
       "keyTakeaways": [
         "12–14 Months Out: Send Save-the-Dates with travel website link & passport validity reminders.",
         "9–6 Months Out: Secure resort group rate codes, book site visit, and verify local legal marriage documents.",
         "3–1 Months Out: Finalize welcome bag favors, group excursions, and airport transfer shuttles."
       ],
-      "metaDescription": "A destination wedding checklist covering travel logistics, local marriage requirements, guest accommodations and a timeline from save-the-date to arrival.",
+      "metaDescription": "A destination wedding checklist with a month-by-month timeline, legal requirements, guest travel tasks, budget items and packing steps for a wedding abroad.",
       "faqs": [
         {
           "q": "How early should we plan a destination wedding?",
@@ -412,18 +413,35 @@
         {
           "q": "Should we visit the venue before the wedding?",
           "a": "Yes, if possible. A site visit lets you meet vendors, test food, and confirm logistics that are hard to judge from photos."
-        }
+        },
+          {
+            "q": "What is on a destination wedding checklist?",
+            "a": "It covers choosing the location, checking marriage requirements, booking the venue and a local planner, guest travel and room blocks, documents, packing and a final week plan on site."
+          },
+          {
+            "q": "What are the legal requirements for a wedding abroad?",
+            "a": "They vary by country. Some require residency periods, certified or translated documents or local witnesses. Check the destination's official sources and ask your venue or planner what they need, and by when."
+          },
+          {
+            "q": "What should be on a destination wedding to-do list in the last 6 weeks?",
+            "a": "Collect passports and marriage documents, finalize RSVPs, confirm vendors in writing, pay balances, plan shipping and packing, and share the arrival schedule with guests."
+          },
+          {
+            "q": "Is a destination wedding cheaper than a local wedding?",
+            "a": "It can be, especially with a smaller guest list, but travel, planner fees, legal paperwork, shipping and local taxes add costs. Build them into your budget from the start."
+          }
       ]
     },
     {
       "slug": "backyard-wedding-checklist",
       "title": "Backyard & Private Estate Wedding Checklist",
+      "seoTitle": "Backyard Wedding Checklist: Permits, Tents, Rain Plan & More",
       "category": "Style",
       "description": "Complete infrastructure checklist for tenting, generator power, portable restrooms, and noise permits.",
       "badge": "DIY & Estate",
       "icon": "🏡",
       "targetStyle": "Backyard / Estate",
-      "summary": "Ensure your home or private property wedding has all necessary utilities, permits, and guest comforts.",
+      "summary": "A backyard and outdoor wedding checklist with permits, rentals, restrooms, power, rain plan, vendor access and a timeline from 12 months out.",
       "keyTakeaways": [
         "Infrastructure Check: Rent luxury restroom trailers, backup generators, and tent flooring.",
         "Permits & Insurance: Obtain city noise permits, parking permissions, and event liability insurance.",
@@ -431,7 +449,7 @@
       ],
       "heroImage": "/backyard-wedding-60-guests.jpg",
       "heroImageAlt": "Backyard wedding reception with long wooden tables, candles, greenery and string lights",
-      "metaDescription": "A backyard and private estate wedding checklist covering tenting, power, restrooms, permits, parking and rain plans for a smooth home celebration.",
+      "metaDescription": "A backyard wedding checklist covering permits, tents, restrooms, power, parking, rain plans, vendor access and hidden costs for a home or outdoor wedding.",
       "faqs": [
         {
           "q": "What permits might a backyard wedding need?",
@@ -452,24 +470,41 @@
         {
           "q": "What is our rain plan?",
           "a": "Decide in advance whether to use a tent, move indoors, or rebook, and set a decision deadline with your vendors."
-        }
+        },
+          {
+            "q": "What should be on an outdoor wedding checklist?",
+            "a": "Local rules and permits, a layout, tent and flooring, tables and chairs, restrooms, power and lighting, parking, a rain plan, vendor access, trash and cleanup."
+          },
+          {
+            "q": "How much does a backyard wedding cost?",
+            "a": "It depends on size and region. You may save on a venue fee, but rentals, restrooms, power, insurance and cleanup add up, so list every item before you set a budget."
+          },
+          {
+            "q": "How early should I start planning a backyard wedding?",
+            "a": "About 9 to 12 months for a full wedding, so you can check rules, reserve rentals and book vendors before busy seasons."
+          },
+          {
+            "q": "Do I need insurance for a backyard wedding?",
+            "a": "Check your homeowner's or renter's policy and ask local authorities and rental companies. Event liability insurance is worth considering."
+          }
       ]
     },
     {
       "slug": "intimate-small-wedding-checklist",
       "title": "Intimate & Small Wedding Planning Checklist",
+      "seoTitle": "Small Wedding Checklist: Micro & Intimate Wedding Planning",
       "category": "Style",
       "description": "Planning guide tailored for under 50 guests, micro-weddings, and intimate dinner celebrations.",
       "badge": "Micro-Wedding",
       "icon": "🥂",
       "targetStyle": "Intimate",
-      "summary": "Focus on high-end guest experiences, gourmet dining, and meaningful personalized details.",
+      "summary": "A small wedding planning checklist for micro and intimate weddings, covering guest list, budget, venue minimums, vendors and personal touches.",
       "keyTakeaways": [
         "Personal Touches: Handwritten letters for every guest, custom place cards, and premium favors.",
         "Elevated Dining: Chef's tasting menu, wine pairings, and single-table family seating.",
         "Relaxed Timeline: Extra time for conversation, portraits, and intimate toasts."
       ],
-      "metaDescription": "A small wedding checklist for under 50 guests, with tips on dining, personal touches, venue choice and a relaxed timeline for an intimate celebration.",
+      "metaDescription": "A small wedding checklist for micro and intimate weddings: guest list, budget, venue, vendors, personal touches and a timeline from 6 months out.",
       "faqs": [
         {
           "q": "What counts as an intimate or small wedding?",
@@ -490,18 +525,35 @@
         {
           "q": "Can we still have a first dance and toasts?",
           "a": "Yes. A smaller group allows longer toasts, more conversation, and a relaxed schedule, so keep the moments that matter most to you."
-        }
+        },
+          {
+            "q": "What should be on a micro wedding checklist?",
+            "a": "Set the guest range and budget, choose a venue that fits your size, check vendor minimums, book a photographer, caterer and officiant, handle the license and plan personal touches and a relaxed timeline."
+          },
+          {
+            "q": "How long does it take to plan a small wedding?",
+            "a": "Many small weddings take three to nine months, depending on the venue and season. A tighter plan works with a smaller guest list and fewer vendors."
+          },
+          {
+            "q": "How many guests is a micro wedding?",
+            "a": "There is no strict rule. Small weddings usually have around 50 guests or fewer, and micro weddings are often 20 to 30 or fewer."
+          },
+          {
+            "q": "What are common mistakes when planning a small wedding?",
+            "a": "Assuming it will be cheap, choosing a space that is too big, leaving the guest list vague, ignoring vendor minimums and squeezing the timeline."
+          }
       ]
     },
     {
       "slug": "bridal-emergency-kit-checklist",
       "title": "Ultimate Bridal Emergency Kit Checklist",
+      "seoTitle": "Bridal Emergency Kit Checklist: What to Pack (Full List)",
       "category": "Day-Of",
       "description": "Complete packing list of 35+ emergency items for wardrobe malfunctions, beauty touch-ups, and health.",
       "badge": "Essential Kit",
       "icon": "🧰",
       "targetStyle": "Bridal Preparation",
-      "summary": "Never be caught off guard on your wedding morning with this exhaustive emergency bag checklist.",
+      "summary": "A bridal emergency kit list sorted by category: clothing fixes, hair and beauty, health and comfort, documents and weather items for your wedding day.",
       "keyTakeaways": [
         "Fashion Fixes: Fashion tape, stain remover pen, safety pins, needle & thread, backup shoe pads.",
         "Beauty Emergency: Bobby pins, hairspray, blotting paper, lip gloss, mini perfume, clear nail polish.",
@@ -509,7 +561,7 @@
       ],
       "heroImage": "/wedding-day-emergency-kit.jpg",
       "heroImageAlt": "Bridal emergency kit with fashion tape, safety pins, beauty touch-up items and essentials",
-      "metaDescription": "A bridal emergency kit checklist with 35+ items for clothing fixes, beauty touch-ups, health and practical needs, so you stay calm on your wedding day.",
+      "metaDescription": "A bridal emergency kit checklist with items for clothing fixes, hair and beauty, health, documents and weather, plus who should carry it and when to pack.",
       "faqs": [
         {
           "q": "What are the most important items in a bridal emergency kit?",
@@ -530,18 +582,35 @@
         {
           "q": "What about weather-related items?",
           "a": "Add an umbrella, sunscreen, or a light wrap depending on the season, plus bottled water and snacks for long photo sessions."
-        }
+        },
+          {
+            "q": "What is a bridal emergency kit?",
+            "a": "It is a small bag of items that fix common wedding day problems, such as a torn hem, a stain, a headache or a loose pin."
+          },
+          {
+            "q": "What should be in a wedding emergency kit list?",
+            "a": "Fashion tape, safety pins, needle and thread, stain remover, bobby pins, blotting paper, pain relief, plasters, mints, tissues, a phone charger, a vendor contact sheet and any personal medicine."
+          },
+          {
+            "q": "Should I buy a ready-made wedding emergency kit or build my own?",
+            "a": "Both work. A ready-made kit saves time, but a DIY kit costs less and fits your outfit and style. Check that every item works either way."
+          },
+          {
+            "q": "Can one emergency kit cover the whole wedding party?",
+            "a": "Yes. A shared kit is easier to manage. Add a short list for the groom and keep it with someone who stays close to the wedding party."
+          }
       ]
     },
     {
       "slug": "wedding-day-of-timeline-checklist",
       "title": "Wedding Day-Of Schedule & Timeline Checklist",
+      "seoTitle": "Wedding Day Timeline Checklist: Sample Schedule & Buffers",
       "category": "Day-Of",
       "description": "Hour-by-hour schedule template from hair and makeup morning arrival to grand exit sparks.",
       "badge": "Schedule Master",
       "icon": "⏰",
       "targetStyle": "Day-Of Execution",
-      "summary": "Keep every bridesmaid, groomsman, and vendor running on time with a minute-by-minute day-of schedule.",
+      "summary": "A wedding day timeline checklist with a sample schedule, time guides for hair, makeup and photos, buffer tips and a list of who should receive it.",
       "keyTakeaways": [
         "Morning (7:00 AM - 12:00 PM): Hair & makeup, bridal party photos, vendor arrival.",
         "Afternoon (1:00 PM - 4:00 PM): First look portraits, ceremony room walkthrough, guest seating.",
@@ -549,7 +618,7 @@
       ],
       "heroImage": "/images/wedding-day-timeline-generator-hero.jpg",
       "heroImageAlt": "Wedding day timeline planner showing a schedule from morning preparation to the evening reception",
-      "metaDescription": "A wedding day-of timeline checklist with a morning-to-night schedule template for hair, photos, ceremony, reception and exit, so everyone stays on time.",
+      "metaDescription": "Build a wedding day timeline with a sample schedule for a 4 PM ceremony, hair and makeup and photo timing, buffer tips and who should get the final plan.",
       "faqs": [
         {
           "q": "How far in advance should we create the day-of timeline?",
@@ -570,24 +639,41 @@
         {
           "q": "What should we include as buffer time?",
           "a": "Add 10 to 15 minutes between major events, since travel, dressing, and group photos often take longer than planned."
-        }
+        },
+          {
+            "q": "How do I make a wedding day timeline?",
+            "a": "Start with the ceremony time, add the venue's access and end times, place the big blocks, count backward for getting ready, add buffers and check the plan with your vendors."
+          },
+          {
+            "q": "What is a good wedding day schedule for a 4 PM ceremony?",
+            "a": "A typical plan has hair and makeup in the morning, photos in the early afternoon, guests seated by 3:30, the ceremony at 4, cocktail hour, dinner, speeches, dances and cake, then open dancing."
+          },
+          {
+            "q": "How long should hair and makeup take?",
+            "a": "Plan for about 45 to 90 minutes per person depending on the style, and start with the person who needs the most time. Ask your artist for an estimate after a trial."
+          },
+          {
+            "q": "When should I finalize the wedding timeline?",
+            "a": "One to two weeks before the wedding, once the venue and vendors have confirmed their needs, then send it to everyone involved."
+          }
       ]
     },
     {
       "slug": "wedding-guest-list-organizer",
       "title": "Wedding Guest List & RSVP Master Checklist",
+      "seoTitle": "Wedding Guest List Checklist: Tiers, RSVPs & Seating Chart",
       "category": "Organizers",
       "description": "Guide to building guest tiers, tracking dietary requirements, seating charts, and thank-you notes.",
       "badge": "Guest Management",
       "icon": "👥",
       "targetStyle": "Guest List",
-      "summary": "Master the A-list and B-list invitation strategy, plus-one policies, and RSVP tracking.",
+      "summary": "A guest list organizer covering how to build and trim your list, track RSVPs, meals and dietary needs, set plus-one rules and plan seating.",
       "keyTakeaways": [
         "Tier Breakdown: A-List (Must-haves), B-List (Second round), C-List (Acquaintances).",
         "Dietary Tracking: Track vegan, gluten-free, halal, kosher, and nut allergies.",
         "Seating Chart: Group by family relationships, friend circles, and age groups."
       ],
-      "metaDescription": "A wedding guest list and RSVP checklist covering guest tiers, plus-one rules, dietary needs, seating charts and thank-you notes in one organized plan.",
+      "metaDescription": "A wedding guest list checklist with A, B and C tiers, a tracker of what to record, plus-one rules, an RSVP checklist and seating chart tips.",
       "faqs": [
         {
           "q": "How do we start a wedding guest list?",
@@ -608,18 +694,35 @@
         {
           "q": "How do we plan a seating chart?",
           "a": "Group guests by family, friend circles, and age, then seat key tables first and adjust after your RSVP deadline."
-        }
+        },
+          {
+            "q": "What should a wedding guest list checklist include?",
+            "a": "Your budget and guest range, a must-invite list, tiers, contact and address details, RSVP status, meal and dietary choices, plus-one rules and table numbers."
+          },
+          {
+            "q": "How do I trim a wedding guest list?",
+            "a": "Set a range, then ask whether you have spoken in the past year, whether the person would be invited with unlimited space and whether leaving them out would cause lasting harm."
+          },
+          {
+            "q": "What is an A-list, B-list and C-list for wedding guests?",
+            "a": "The A-list is the must-invites, the B-list is the second group and the C-list is acquaintances who can be invited if space opens up."
+          },
+          {
+            "q": "When should I send follow-ups for RSVPs?",
+            "a": "About a week after the RSVP deadline, using a phone call, text or email, so you can give the caterer a final headcount."
+          }
       ]
     },
     {
       "slug": "wedding-vendor-booking-checklist",
       "title": "Wedding Vendor Booking Order & Contract Checklist",
+      "seoTitle": "Wedding Vendor Checklist: Booking Order & Contract Tips",
       "category": "Organizers",
       "description": "Chronological vendor hiring order, deposit payment tracker, and contract clause red flags.",
       "badge": "Vendor Guide",
       "icon": "📑",
       "targetStyle": "Vendors",
-      "summary": "Know exactly when to hire each vendor and what contract details to inspect before paying deposits.",
+      "summary": "A wedding vendor checklist covering what order to book vendors, what to check in every contract and how to track deposits and balances.",
       "keyTakeaways": [
         "Order of Booking: 1. Venue, 2. Planner, 3. Photo/Video, 4. Caterer, 5. DJ, 6. Florist.",
         "Contract Verification: Check cancellation clauses, overtime hourly rates, and meal requirements.",
@@ -627,7 +730,7 @@
       ],
       "heroImage": "/What%20Order%20to%20Book%20Your%20Wedding%20Vendors.webp",
       "heroImageAlt": "Graphic showing the order in which to book wedding vendors",
-      "metaDescription": "A wedding vendor booking checklist with the best hiring order, a deposit tracker and contract red flags, so you book the right team with confidence.",
+      "metaDescription": "A wedding vendor checklist with the order to book vendors, questions to ask, a contract checklist, red flags and a vendor payment tracker you can copy.",
       "faqs": [
         {
           "q": "Which vendors should we book first?",
@@ -648,18 +751,35 @@
         {
           "q": "What are common contract red flags?",
           "a": "Watch for vague service descriptions, pressure to sign immediately, no written cancellation terms, and large non-refundable fees without explanation."
-        }
+        },
+          {
+            "q": "What should a wedding vendor contract checklist include?",
+            "a": "Check names, date and times, exact deliverables, total price and payment schedule, deposit terms, cancellation and rescheduling, overtime rates, substitution and liability clauses, and that every change is in writing."
+          },
+          {
+            "q": "How much deposit is normal for wedding vendors?",
+            "a": "It varies by vendor and region. A deposit with a payment schedule is normal, while a request for the full amount upfront is a red flag. Read what the contract says about refunds."
+          },
+          {
+            "q": "How do I track wedding vendor payments?",
+            "a": "Use one tracker with each vendor's contact, contract date, total cost, deposit paid, next payment and balance due date. Update it every time you sign or pay."
+          },
+          {
+            "q": "Should I hire a lawyer to review a wedding vendor contract?",
+            "a": "It is worth considering for large contracts or unclear clauses, such as indemnity or cancellation terms. Local rules differ, so check what applies where you live."
+          }
       ]
     },
     {
       "slug": "wedding-reception-planning-checklist",
       "title": "Wedding Reception Master Checklist",
+      "seoTitle": "Wedding Reception Checklist: Timeline & Order of Events",
       "category": "Organizers",
       "description": "Every detail for dinner service, grand entrance, first dance, speech order, and cake cutting.",
       "badge": "Reception Guide",
       "icon": "🎉",
       "targetStyle": "Reception",
-      "summary": "Orchestrate an unforgettable reception with smooth transitions between dining, speeches, and dancing.",
+      "summary": "A wedding reception planning checklist covering venue, catering, music, order of events, toasts, cake and a final day-before and day-of list.",
       "keyTakeaways": [
         "Entrance & Dances: Grand entrance, first dance, parent dances, open floor transition.",
         "Toasts & Speeches: Limit speeches to 3–5 minutes each during salad or dessert course.",
@@ -667,7 +787,7 @@
       ],
       "heroImage": "/20k-wedding-venue-reception.jpg",
       "heroImageAlt": "Outdoor wedding reception with long wooden dining tables set with candles and greenery under string lights",
-      "metaDescription": "A wedding reception planning checklist covering the grand entrance, dinner service, toasts, first dance, cake cutting and send-off from start to finish.",
+      "metaDescription": "A wedding reception checklist with a timeline, the typical order of events, tips for toasts and cake, rentals and a day-before and day-of list.",
       "faqs": [
         {
           "q": "What is a typical wedding reception order of events?",
@@ -688,18 +808,35 @@
         {
           "q": "Who should be the master of ceremonies?",
           "a": "A DJ, planner, or a confident friend or family member can help, as long as they know the schedule and the names to pronounce."
-        }
+        },
+          {
+            "q": "What should be on a wedding reception checklist?",
+            "a": "Venue and catering, rentals, music, seating, decor, the order of events, speeches, cake and a final day-before and day-of list with vendor timelines."
+          },
+          {
+            "q": "What is the typical order of events at a wedding reception?",
+            "a": "Cocktail hour, grand entrance, dinner, toasts, first dance and parent dances, cake cutting, open dancing and a last dance or send-off."
+          },
+          {
+            "q": "How many speeches should there be at a wedding reception?",
+            "a": "Three or four is a good number, at three to five minutes each, placed during dinner or dessert."
+          },
+          {
+            "q": "What do couples forget at a wedding reception?",
+            "a": "Vendor meals, signs, a gift and card box, extension cords, a sound check and a plan for cleanup and for collecting personal items."
+          }
       ]
     },
     {
       "slug": "wedding-decor-flowers-checklist",
       "title": "Wedding Decor & Floral Checklist",
+      "seoTitle": "Wedding Decor Checklist: Flowers, Ceremony & Reception",
       "category": "Organizers",
       "description": "Complete list of ceremony floral arrangements, reception tablescapes, signage, and lighting.",
       "badge": "Design & Florals",
       "icon": "🌸",
       "targetStyle": "Decor",
-      "summary": "Never forget a single centerpiece, welcome sign, or aisle marker with this comprehensive decor list.",
+      "summary": "A wedding decoration list and flower checklist for personal florals, ceremony, reception tables and details, plus florist questions and budget tips.",
       "keyTakeaways": [
         "Personal Florals: Bridal bouquet, bridesmaid bouquets, boutonnieres, corsages, flower girl basket.",
         "Ceremony Decor: Entrance arch/chuppah, aisle runner, chair tie-backs, welcome sign.",
@@ -707,7 +844,7 @@
       ],
       "heroImage": "/Wedding%20Attire%2C%20Flowers%20and%20Decorations.webp",
       "heroImageAlt": "Wedding attire, flowers and decoration ideas shown together as a planning guide",
-      "metaDescription": "A wedding decor and flowers checklist covering bouquets, ceremony arrangements, reception centerpieces, signage and lighting so no detail is forgotten.",
+      "metaDescription": "A wedding decor checklist covering personal flowers, ceremony and reception decor, forgotten items, florist questions and ways to lower costs.",
       "faqs": [
         {
           "q": "When should we book a florist?",
@@ -728,7 +865,23 @@
         {
           "q": "How do we coordinate decor with the venue?",
           "a": "Ask what the venue provides, what is allowed, and when your team can access the space for setup and breakdown."
-        }
+        },
+          {
+            "q": "What should be on a wedding decor checklist?",
+            "a": "Personal flowers, ceremony decor, reception centerpieces and table details, signs, lighting, favors and a plan for setup and teardown."
+          },
+          {
+            "q": "How much time does a florist need before the wedding?",
+            "a": "Book about 6 to 9 months ahead, and earlier for peak seasons or large setups, then confirm delivery and setup times a month before."
+          },
+          {
+            "q": "How can I lower wedding flower costs?",
+            "a": "Choose in-season flowers, move ceremony flowers to the reception, use fewer larger arrangements and mix flowers with greenery, candles and fabric."
+          },
+          {
+            "q": "What should I ask my florist?",
+            "a": "Ask what is included, what is in season, whether they rent vases and arches, delivery and setup times, who clears after the event and their payment and cancellation policy."
+          }
       ]
     },
     {

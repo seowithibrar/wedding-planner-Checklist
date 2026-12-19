@@ -5,8 +5,17 @@ import Header from '../layout/Header.astro';
 import Footer from '../layout/Footer.astro';
 import SixMonthWeddingPlanningChecklist from '../mdx/SixMonthWeddingPlanningChecklist.mdx';
 import ThreeMonthWeddingPlanningChecklist from '../mdx/ThreeMonthWeddingPlanningChecklist.mdx';
-import TwelveMonthWeddingPlanningChecklist from '../mdx/TwelveMonthWeddingPlanningChecklist.mdx';
-import EighteenMonthWeddingPlanningChecklist from '../mdx/EighteenMonthWeddingPlanningChecklist.mdx';
+import * as TwelveMonthGuide from '../mdx/TwelveMonthWeddingPlanningChecklist.mdx';
+import * as EighteenMonthGuide from '../mdx/EighteenMonthWeddingPlanningChecklist.mdx';
+import * as DestinationGuide from '../mdx/guides/DestinationWeddingChecklist.mdx';
+import * as VendorGuide from '../mdx/guides/VendorBookingChecklist.mdx';
+import * as SmallWeddingGuide from '../mdx/guides/SmallWeddingChecklist.mdx';
+import * as DayTimelineGuide from '../mdx/guides/WeddingDayTimelineChecklist.mdx';
+import * as EmergencyKitGuide from '../mdx/guides/BridalEmergencyKitChecklist.mdx';
+import * as BackyardGuide from '../mdx/guides/BackyardWeddingChecklist.mdx';
+import * as GuestListGuide from '../mdx/guides/GuestListChecklist.mdx';
+import * as ReceptionGuide from '../mdx/guides/ReceptionChecklist.mdx';
+import * as DecorFlowersGuide from '../mdx/guides/DecorFlowersChecklist.mdx';
 import checklistsData from '../../data/categorized-checklists.json';
 import { generateBreadcrumbSchema, generateFAQSchema, generateArticleSchema, generateHowToSchema } from '../../lib/schema';
 import { useTranslations, localizeUrl, SITE_URL } from '../../i18n/utils';
@@ -20,41 +29,28 @@ export interface Props {
 const { checklist, lang = DEFAULT_LANGUAGE } = Astro.props;
 const currentLang = lang as SupportedLanguage;
 const isEnglishThreeMonthChecklist = currentLang === DEFAULT_LANGUAGE && checklist.slug === '3-month-wedding-planning-checklist';
-// English long-form timeline guides: full article body from an MDX file, table of contents from its H2s.
-const slugifyHeading = (text: string) => text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s/g, '-');
-const longTimelineGuides: Record<string, { Content: any; headings: string[] }> = {
-  '12-month-wedding-planning-checklist': {
-    Content: TwelveMonthWeddingPlanningChecklist,
-    headings: [
-      'Is 12 Months Enough Time to Plan a Wedding?',
-      'How to Use This 12-Month Wedding Planning Checklist',
-      'The 12-Month Wedding Planning Checklist at a Glance',
-      'Wedding Planning Checklist Month by Month',
-      'What to Book First on a 12-Month Timeline',
-      'Budget Checkpoints for a Year-Long Plan',
-      'Common Mistakes on a 12-Month Wedding Timeline',
-      'Behind Schedule? What to Do',
-      '12-Month Wedding Planning Checklist PDF and Printable Version',
-      'Your Next Step'
-    ]
-  },
-  '18-month-wedding-planning-checklist': {
-    Content: EighteenMonthWeddingPlanningChecklist,
-    headings: [
-      'Who Should Use an 18-Month Wedding Planning Timeline?',
-      'How to Use This 18-Month Wedding Planning Checklist',
-      'The 18-Month Wedding Planning Checklist at a Glance',
-      'Wedding Planning Checklist by Phase',
-      'What to Do Early and What to Wait On',
-      'How Far Ahead to Book Each Vendor on an 18-Month Plan',
-      'Cost Control on a Long Timeline',
-      'Common Mistakes on an 18-Month Wedding Timeline',
-      '18-Month Wedding Planning Checklist PDF and Printable Version',
-      'Your Next Step'
-    ]
-  }
+// English long-form guides: the article body comes from an MDX file and the
+// table of contents is built from its H2 headings.
+const longFormGuides: Record<string, any> = {
+  '12-month-wedding-planning-checklist': TwelveMonthGuide,
+  '18-month-wedding-planning-checklist': EighteenMonthGuide,
+  'destination-wedding-checklist': DestinationGuide,
+  'wedding-vendor-booking-checklist': VendorGuide,
+  'intimate-small-wedding-checklist': SmallWeddingGuide,
+  'wedding-day-of-timeline-checklist': DayTimelineGuide,
+  'bridal-emergency-kit-checklist': EmergencyKitGuide,
+  'backyard-wedding-checklist': BackyardGuide,
+  'wedding-guest-list-organizer': GuestListGuide,
+  'wedding-reception-planning-checklist': ReceptionGuide,
+  'wedding-decor-flowers-checklist': DecorFlowersGuide,
 };
-const longTimelineGuide = currentLang === DEFAULT_LANGUAGE ? longTimelineGuides[checklist.slug] : undefined;
+const guideModule = currentLang === DEFAULT_LANGUAGE ? longFormGuides[checklist.slug] : undefined;
+const longTimelineGuide = guideModule
+  ? {
+      Content: guideModule.Content,
+      headings: guideModule.getHeadings().filter((h: { depth: number }) => h.depth === 2) as { slug: string; text: string }[]
+    }
+  : undefined;
 const isPrintableWeddingChecklist = checklist.slug === 'printable-wedding-planning-checklist';
 const displayHeroImage = isPrintableWeddingChecklist
   ? '/images/checklists/printable-wedding-planning-checklist/printable-wedding-planning-checklist-hero.webp'
@@ -259,7 +255,7 @@ const combinedSchema = JSON.stringify({
               <h2 class="mb-3 text-base font-bold text-[#1A1A1A]">On this page</h2>
               <ul class="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                 {longTimelineGuide.headings.map((heading) => (
-                  <li><a class="text-[#B76E79] hover:underline" href={`#${slugifyHeading(heading)}`}>{heading}</a></li>
+                  <li><a class="text-[#B76E79] hover:underline" href={`#${heading.slug}`}>{heading.text}</a></li>
                 ))}
                 <li><a class="text-[#B76E79] hover:underline" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
               </ul>

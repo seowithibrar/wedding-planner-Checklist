@@ -2,12 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/layout/Header.astro';
 import Footer from '../../components/layout/Footer.astro';
+import AuthorBio from '../../components/pages/AuthorBio.astro';
 import { PlanningCalendar } from '../../components/tools/PlanningCalendar';
-import { generateBreadcrumbSchema, generateWebApplicationSchema } from '../../lib/schema';
+import * as CalendarGuide from '../../components/mdx/guides/WeddingPlanningCalendarGuide.mdx';
+import { generateBreadcrumbSchema, generateWebApplicationSchema, generateFAQSchema } from '../../lib/schema';
 
 const seo = {
-  title: 'Wedding Planning Calendar (2026)',
-  description: 'Monthly planning calendar for scheduling vendor meetings, fittings, tastings, and wedding events with auto-sync date countdown.',
+  title: 'Wedding Planning Calendar: Free Monthly Planner & Date Guide',
+  description: 'Free wedding planning calendar to schedule vendor meetings, fittings, payments and deadlines, with a guide to choosing your date and a 12-month sample.',
   canonical: 'https://www.weddingplanningchecklists.org/tools/wedding-planning-calendar'
 };
 
@@ -18,13 +20,43 @@ const breadcrumbItems = [
   { name: 'Planning Calendar', item: seo.canonical }
 ];
 
+const faqs = [
+  {
+    q: 'What is a wedding planning calendar?',
+    a: 'It is a month-by-month schedule of your wedding deadlines, appointments and payments. A checklist tells you what to do, and the calendar shows when to do it.'
+  },
+  {
+    q: 'How do I use a wedding calendar to plan my wedding?',
+    a: 'Enter your wedding date, add fixed deadlines such as payments and the final headcount, then schedule appointments and spread checklist tasks across the weeks. Review it once a week.'
+  },
+  {
+    q: 'What dates should I add to my wedding calendar first?',
+    a: 'Start with venue and vendor payment dates, the invitation mailing date, the RSVP deadline, the marriage license window, the final headcount deadline and the rehearsal.'
+  },
+  {
+    q: 'How do I choose a wedding date?',
+    a: 'Compare budget, season, guest availability, holidays, cultural or religious dates and vendor availability. Keep two or three backup dates, because popular venues and photographers book early.'
+  },
+  {
+    q: 'Can I use a wedding planner calendar for a short engagement?',
+    a: 'Yes. Add your date and the fixed deadlines first, then compress the task list. The 6-month and 3-month checklists show which tasks to prioritize.'
+  },
+  {
+    q: 'Is the wedding planning calendar free?',
+    a: 'Yes. The calendar and all planning tools on WeddingPlanningChecklists.org are free to use.'
+  }
+];
+
+const headings = CalendarGuide.getHeadings().filter((h: { depth: number }) => h.depth === 2) as { slug: string; text: string }[];
+
 const combinedSchema = `[${[
   generateWebApplicationSchema({ name: 'Wedding Planning Calendar', description: seo.description, url: seo.canonical }),
+  generateFAQSchema(faqs),
   generateBreadcrumbSchema(breadcrumbItems)
 ].filter(Boolean).join(',')}]`;
 ---
 
-<BaseLayout title={seo.title} description={seo.description} canonical={seo.canonical} schemaScript={combinedSchema}>
+<BaseLayout title={seo.title} description={seo.description} canonical={seo.canonical} titleIsFinal={true} schemaScript={combinedSchema}>
   <Header />
   <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
@@ -39,6 +71,49 @@ const combinedSchema = `[${[
       This interactive Wedding Planning Calendar helps you stay completely organized and on top of your wedding planning process. Simply enter your details below, and the tool will automatically adjust to fit your specific wedding needs. Save time, reduce stress, and ensure no detail is overlooked with this free resource.
     </div>
     <PlanningCalendar client:visible />
+
+    <!-- Guide content -->
+    <section class="max-w-3xl mx-auto pt-16 space-y-8">
+      <nav aria-label="Table of contents" class="rounded-2xl border border-[#F3E8EA] bg-slate-50 p-5">
+        <h2 class="mb-3 text-base font-bold text-[#1A1A1A]">On this page</h2>
+        <ul class="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+          {headings.map((heading) => (
+            <li><a class="text-[#B76E79] hover:underline" href={`#${heading.slug}`}>{heading.text}</a></li>
+          ))}
+          <li><a class="text-[#B76E79] hover:underline" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+        </ul>
+      </nav>
+
+      <div class="calendar-guide article-content prose prose-lg prose-rose max-w-none">
+        <CalendarGuide.Content />
+      </div>
+
+      <div id="frequently-asked-questions" class="space-y-4 pt-4 border-t border-[#F3E8EA] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[#1A1A1A]">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <div class="bg-slate-50 p-4 rounded-2xl space-y-1">
+              <h3 class="font-bold text-sm text-[#1A1A1A]">{faq.q}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <AuthorBio />
+    </section>
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  @media (max-width: 640px) {
+    .calendar-guide :global(table) {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  }
+</style>
