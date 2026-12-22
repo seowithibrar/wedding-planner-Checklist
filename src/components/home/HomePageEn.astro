@@ -2,7 +2,7 @@
 // English homepage. Translated homepages still use components/pages/HomePage.astro.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HomeHeader from './HomeHeader.astro';
+import Header from '../layout/Header.astro';
 import HomeFooter from './HomeFooter.astro';
 import toolRegistry from '../../data/tool-registry.json';
 import { ChecklistGenerator } from '../../components/tools/ChecklistGenerator';
@@ -142,7 +142,7 @@ const schema = JSON.stringify({
   </Fragment>
 
   <div class="hp bg-white text-[#292522]">
-    <HomeHeader />
+    <Header lang="en" />
 
     <main id="main">
       <!-- Hero -->
