@@ -4,35 +4,85 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../layout/Header.astro';
 import HomeFooter from './HomeFooter.astro';
-import toolRegistry from '../../data/tool-registry.json';
 import { ChecklistGenerator } from '../../components/tools/ChecklistGenerator';
 
 const SITE = 'https://www.weddingplanningchecklists.org';
-const title = 'Wedding Planning Checklist: Free Timelines, Tools & Guides';
-const description = 'Use a free wedding planning checklist, timelines and online tools to organize your budget, guest list, vendors and wedding day, step by step.';
+const title = 'Free Wedding Planning Checklists & Tools | Plan Your Wedding';
+const description = 'Plan your wedding with free wedding planning checklists, budget calculators, timeline generators, guest list tools and practical planning guides.';
 const publishDate = '2024-01-01T00:00:00Z';
-const modifiedDate = '2026-12-05T00:00:00Z';
+const modifiedDate = '2026-12-26T00:00:00Z';
 const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap';
 
 const generator = '/tools/wedding-checklist-generator';
+const allGuide = '/blog/the-ultimate-wedding-planning-checklists-guide-for-a-stress-free-wedding';
 
-const checklistTasks = [
-  'Setting your wedding budget and priorities',
-  'Choosing your wedding date and venue',
-  'Creating and managing your guest list',
-  'Researching and booking wedding vendors',
-  'Selecting wedding attire and accessories',
-  'Planning invitations and RSVPs',
-  'Organizing your ceremony and reception',
-  'Preparing your wedding-day timeline',
-  'Confirming final arrangements with vendors'
+// Text with inline links: a plain string, or a list of strings and [label, href] pairs.
+type Rich = string | (string | [string, string])[];
+const plain = (r: Rich) => (typeof r === 'string' ? r : r.map(p => (typeof p === 'string' ? p : p[0])).join(''));
+const parts = (r: Rich) => (typeof r === 'string' ? [r] : r);
+
+const startSteps: { title: string; text: string[]; link: Rich }[] = [
+  {
+    title: 'Set Your Wedding Budget',
+    text: [
+      'Your wedding budget affects almost every planning decision. Decide how much you can spend and divide the amount across the main expenses, such as the venue, catering, outfits, photography, decorations, entertainment, and transportation.',
+      'Keep a record of estimated costs, deposits, payments, and remaining balances. A budget plan can help you compare vendor prices and identify areas where you need to adjust spending.'
+    ],
+    link: ['Use the ', ['Wedding Budget Calculator', '/tools/budget-calculator'], ' to organize your estimated wedding expenses.']
+  },
+  {
+    title: 'Choose Your Wedding Date and Venue',
+    text: [
+      'Choose a wedding date based on your availability, preferred season, guest requirements, and venue options. Once you have a date, research venues that match your budget and expected guest count.',
+      "Before booking, check the venue's capacity, available facilities, catering arrangements, decoration rules, payment terms, and cancellation policy."
+    ],
+    link: ''
+  },
+  {
+    title: 'Create Your Wedding Guest List',
+    text: [
+      'Prepare an initial guest list with your partner and family. Divide guests into groups if needed, and keep track of invitations, confirmations, dietary requirements, and seating arrangements.',
+      'A clear guest list helps you estimate catering costs, choose a suitable venue, and organize transportation.'
+    ],
+    link: ['Use the ', ['Wedding Guest List Manager', '/tools/guest-list-manager'], ' to keep guest information organized.']
+  },
+  {
+    title: 'Find and Book Wedding Vendors',
+    text: [
+      'Research vendors according to your wedding requirements and budget. Common wedding vendors include photographers, videographers, caterers, florists, makeup artists, decorators, entertainers, and transportation providers.',
+      'Compare packages, check portfolios, read reviews, and confirm what each contract includes. Record deposit amounts, final payment dates, and contact details.'
+    ],
+    link: ''
+  },
+  {
+    title: 'Build Your Wedding Planning Timeline',
+    text: ['A wedding planning timeline divides major responsibilities into manageable stages. It helps you decide which tasks need attention months before the wedding and which can wait until the final weeks.'],
+    link: ['Use the ', ['Wedding Planning Timeline', '/tools/wedding-planning-timeline'], ' or ', ['Timeline Generator', '/tools/timeline-generator'], ' to organize your schedule.']
+  }
 ];
 
 const checklists = [
-  { title: '12-Month Wedding Planning Checklist', text: 'A popular starting point for a traditional engagement. Work from budget and venue through to vendor confirmations.', href: '/checklists/12-month-wedding-planning-checklist', img: 'card-12-month', alt: 'Hand marking tasks on a printed wedding planning checklist beside a cup of coffee' },
-  { title: '6-Month Wedding Planning Checklist', text: 'A shorter schedule that puts essential bookings, guest arrangements, attire and invitations first.', href: '/checklists/6-month-wedding-planning-checklist', img: 'card-6-month', alt: 'A couple reviewing wedding plans on a laptop with a consultant' },
-  { title: '3-Month Wedding Planning Checklist', text: 'A week-by-week plan for urgent decisions and deadlines when the date is close.', href: '/checklists/3-month-wedding-planning-checklist', img: 'card-3-month', alt: 'Wedding planner book, calendar and flowers arranged on a linen table' },
-  { title: 'Last-Minute Wedding Checklist', text: 'Seven tasks to confirm first when time is very short. Tick them off right on this page.', href: '#last-minute', img: 'card-last-minute', alt: 'Pen resting on a wedding budget checklist with items checked off' }
+  { title: '18-Month Wedding Planning Checklist', text: 'Organize early decisions, research venues, and plan major expenses.', href: '/checklists/18-month-wedding-planning-checklist', img: 'card-last-minute', alt: 'A couple embracing beside an outdoor table with a laptop and notebooks' },
+  { title: '12-Month Wedding Planning Checklist', text: 'Manage venue bookings, vendors, guest planning, and important deadlines.', href: '/checklists/12-month-wedding-planning-checklist', img: 'card-12-month', alt: 'Hand marking tasks on a printed wedding planning checklist beside a cup of coffee' },
+  { title: '6-Month Wedding Planning Checklist', text: 'Focus on outfits, invitations, suppliers, and remaining arrangements.', href: '/checklists/6-month-wedding-planning-checklist', img: 'card-6-month', alt: 'A couple reviewing wedding plans on a laptop with a consultant' },
+  { title: '3-Month Wedding Planning Checklist', text: 'Track final bookings, confirmations, payments, and wedding-day details.', href: '/checklists/3-month-wedding-planning-checklist', img: 'card-3-month', alt: 'Wedding planner book, calendar and flowers arranged on a linen table' }
+];
+
+const typeChecklists = [
+  ['Pakistani Wedding Checklist', '/checklists/pakistani-wedding-checklist', 'Organize traditional events and wedding arrangements.'],
+  ['Indian Wedding Checklist', '/checklists/indian-wedding-checklist', 'Plan ceremonies, celebrations, outfits, and event details.'],
+  ['Destination Wedding Checklist', '/checklists/destination-wedding-checklist', 'Manage travel, accommodation, venue arrangements, and guest information.'],
+  ['Backyard Wedding Checklist', '/checklists/backyard-wedding-checklist', 'Organize an outdoor celebration at home or in a private garden.'],
+  ['Intimate and Small Wedding Checklist', '/checklists/intimate-small-wedding-checklist', 'Keep a smaller celebration organized.']
+];
+
+const taskChecklists = [
+  ['Wedding Vendor Booking Checklist', '/checklists/wedding-vendor-booking-checklist'],
+  ['Wedding Guest List Organizer', '/checklists/wedding-guest-list-organizer'],
+  ['Wedding Reception Planning Checklist', '/checklists/wedding-reception-planning-checklist'],
+  ['Wedding Decor and Flowers Checklist', '/checklists/wedding-decor-flowers-checklist'],
+  ['Bridal Emergency Kit Checklist', '/checklists/bridal-emergency-kit-checklist'],
+  ['Wedding Day Timeline Checklist', '/checklists/wedding-day-of-timeline-checklist']
 ];
 
 const quickTasks = [
@@ -45,35 +95,67 @@ const quickTasks = [
   { title: 'Emergency kit', text: 'Pack the small items you may need on the day.', link: ['See the emergency kit checklist', '/checklists/bridal-emergency-kit-checklist'] }
 ];
 
-const timelines = [
-  { title: '18-Month Wedding Planning Timeline', text: 'More time to compare venues and vendors, set a budget and make early decisions.', href: '/blog/18-month-wedding-planning-timeline' },
-  { title: '14-Month Wedding Planning Timeline', text: 'A balance of early preparation and practical deadlines for venue, vendors, guests and attire.', href: '/blog/14-month-wedding-planning-timeline' },
-  { title: '12-Month Wedding Planning Checklist', text: 'Organize preparations in stages, from budget and venue to your final confirmations.', href: '/checklists/12-month-wedding-planning-checklist' },
-  { title: '6-Month Wedding Planning Checklist', text: 'Possible with clear priorities: essential bookings, guests, attire and invitations.', href: '/checklists/6-month-wedding-planning-checklist' },
-  { title: '3-Month Wedding Planning Checklist', text: 'Focus on urgent decisions and keep track of every important deadline.', href: '/checklists/3-month-wedding-planning-checklist' }
+const tools = [
+  { title: 'Wedding Budget Calculator', text: 'Estimate your wedding expenses and organize spending across different categories. Use the calculator to review your planned budget and compare estimated costs with your available amount.', label: 'Open Wedding Budget Calculator', href: '/tools/budget-calculator' },
+  { title: 'Wedding Checklist Generator', text: 'Create a wedding task list based on your planning requirements. A checklist generator can help you organize tasks and identify the work that needs to be completed.', label: 'Use Wedding Checklist Generator', href: generator },
+  { title: 'Wedding Countdown', text: 'Keep track of the time remaining before your wedding date. A countdown can help you stay aware of approaching deadlines and plan the remaining tasks.', label: 'Open Wedding Countdown', href: '/tools/wedding-countdown' },
+  { title: 'Wedding Timeline Generator', text: 'Organize wedding-related activities into a schedule. Use a timeline generator to arrange tasks and plan the sequence of events.', label: 'Create Your Wedding Timeline', href: '/tools/timeline-generator' },
+  { title: 'Wedding Guest List Manager', text: 'Keep guest details organized, including names, invitation status, and attendance information. A guest list manager can make it easier to review your list as plans change.', label: 'Open Guest List Manager', href: '/tools/guest-list-manager' },
+  { title: 'Wedding Planning Calendar', text: 'Use a planning calendar to organize appointments, booking deadlines, payment dates, and other wedding-related activities.', label: 'Open Wedding Planning Calendar', href: '/tools/wedding-planning-calendar' },
+  { title: 'Wedding Planning Dashboard', text: 'Keep track of different areas of your wedding preparation through a central planning dashboard.', label: 'Open Wedding Planning Dashboard', href: '/tools/wedding-planning-dashboard' },
+  { title: 'Wedding Planning Timeline', text: 'Review your planning tasks according to the time remaining before your wedding. A timeline can help you organize early preparations and final arrangements.', label: 'View Wedding Planning Timeline', href: '/tools/wedding-planning-timeline' }
 ];
 
-const toolText: Record<string, [string, string]> = {
-  'wedding-checklist-generator': ['Wedding Checklist Generator', 'Create a task list around your wedding date and mark what is done and what still needs attention.'],
-  'budget-calculator': ['Wedding Budget Calculator', 'Split your total into spending categories and compare planned amounts with actual costs.'],
-  'guest-list-manager': ['Wedding Guest List Manager', 'Record guests, RSVP responses and seating, then print the list or export it as a CSV file.'],
-  'timeline-generator': ['Wedding Day Timeline Generator', 'Enter your ceremony time to get a simple outline of the key moments in your day.'],
-  'wedding-planning-timeline': ['Wedding Planning Timeline', 'See milestones arranged by the months leading up to your wedding.'],
-  'wedding-planning-calendar': ['Wedding Planning Calendar', 'Schedule vendor meetings, fittings, payment deadlines and other dates.'],
-  'wedding-countdown': ['Wedding Countdown', 'Follow the days remaining until your celebration.'],
-  'wedding-planning-dashboard': ['Wedding Planning Dashboard', 'Check your planning progress and move between tools from one place.']
-};
-const tools = Object.keys(toolText).map(id => ({
-  href: toolRegistry.tools.find(t => t.id === id)!.href,
-  title: toolText[id][0],
-  text: toolText[id][1]
-}));
+const guides: { title: string; text: string; links?: Rich; list?: string[][] }[] = [
+  {
+    title: 'Wedding Planning Tips and Advice',
+    text: 'Learn how to organize your wedding budget, manage responsibilities, prepare a guest list, and keep track of important deadlines.',
+    links: ['Start with our ', ['Wedding Budget Tips', '/blog/wedding-budget-tips'], ' and ', ['Wedding Planning Checklist Tips', '/blog/20-tips-for-your-wedding-planning-checklist'], '.']
+  },
+  {
+    title: 'Wedding Themes and Decoration Ideas',
+    text: 'Explore wedding themes, color palettes, floral arrangements, table decorations, and venue styling ideas. These guides can help you develop a consistent look for your celebration.',
+    list: [
+      ['Unique Wedding Themes', '/blog/unique-wedding-themes'],
+      ['Dusty Rose Wedding Theme Ideas', '/blog/dusty-rose-wedding-theme-ideas'],
+      ['Garden Wedding Decoration Ideas', '/blog/garden-wedding-decoration-ideas'],
+      ['Wedding Backdrop Ideas', '/blog/wedding-backdrop-ideas'],
+      ['Wedding Arch Decoration Ideas', '/blog/wedding-arch-decoration-ideas']
+    ]
+  },
+  {
+    title: 'Wedding Hairstyles and Outfit Ideas',
+    text: 'Find hairstyle and outfit inspiration for different wedding events and personal styles. Explore ideas for bridal looks, traditional outfits, and wedding guest styling.',
+    links: ['Read our ', ['Pakistani Wedding Hairstyles Guide', '/blog/pakistani-wedding-hairstyles'], ', ', ['Indian Wedding Hairstyles Guide', '/blog/indian-wedding-hairstyles-guide'], ', and ', ['Wedding Outfits Guide', '/blog/wedding-outfits'], '.']
+  },
+  {
+    title: 'Wedding Photography and Photoshoot Ideas',
+    text: 'Prepare for your wedding photos by exploring couple poses, engagement photoshoot ideas, family pictures, and photography planning tips.',
+    links: ['Browse our ', ['Couple Photoshoot Ideas', '/blog/best-couple-photoshoot-poses'], ', ', ['Engagement Photo Poses', '/blog/engagement-photo-poses'], ', and ', ['Wedding Photography Poses for Beginners', '/blog/wedding-photography-poses-for-beginners'], '.']
+  },
+  {
+    title: 'Wedding Venue and Reception Ideas',
+    text: 'Choosing a venue affects your guest arrangements, decorations, catering, and event schedule. Learn what to consider before making a booking.',
+    links: ['Read ', ['How to Choose a Wedding Venue', '/blog/how-to-choose-wedding-venue'], ' and explore our wedding decoration and reception inspiration articles.']
+  }
+];
 
-const resources = [
-  { title: 'Wedding Planning Checklist', text: 'An online guide to the main planning tasks. You can print it from your browser. A PDF download is not available from this page.', label: 'Read the checklist guide', href: '/checklists/printable-wedding-planning-checklist' },
-  { title: 'Wedding Budget Planner', text: 'The online budget calculator organizes estimated and actual costs by category. It is not a spreadsheet download.', label: 'Open the budget calculator', href: '/tools/budget-calculator' },
-  { title: 'Wedding Guest List', text: 'Build your list online, then print it or export a CSV file that opens in spreadsheet software.', label: 'Open the guest list manager', href: '/tools/guest-list-manager' },
-  { title: 'Wedding Vendor Checklist', text: 'A web checklist covering booking order and contract points to review with each vendor.', label: 'View the vendor checklist', href: '/checklists/wedding-vendor-booking-checklist' }
+const stages = [
+  ['18 Months Before Your Wedding', ['Discuss your wedding budget and financial priorities.', 'Decide on the preferred wedding season and date.', 'Research venues and wedding styles.', 'Prepare an initial guest list.', 'Start researching major vendors.']],
+  ['12 Months Before Your Wedding', ['Book the venue.', 'Confirm major vendors.', 'Select the wedding theme and color palette.', 'Start outfit research.', 'Plan accommodation and travel where needed.']],
+  ['6 Months Before Your Wedding', ['Confirm important vendor arrangements.', 'Finalize key outfit selections.', 'Review the guest list.', 'Plan invitations and stationery.', 'Discuss catering and decoration requirements.']],
+  ['3 Months Before Your Wedding', ['Send or confirm invitations according to your schedule.', 'Review vendor contracts and payment deadlines.', 'Plan the ceremony and reception schedule.', 'Confirm transportation and accommodation details.', 'Arrange beauty and grooming appointments.']],
+  ['1 Month Before Your Wedding', ['Follow up with vendors.', 'Review guest responses.', 'Prepare the seating plan.', 'Confirm the final event schedule.', 'Check outfits and accessories.']],
+  ['The Final Wedding Week', ['Confirm arrangements with every major vendor.', 'Review the final guest count.', 'Prepare wedding-day essentials.', 'Organize payment envelopes where needed.', 'Share the schedule with the people responsible for coordinating the event.']]
+] as const;
+
+const popular = [
+  { title: '12-Month Wedding Planning Checklist', text: 'Organize the main tasks that need attention during the year before your wedding.', label: 'View Checklist', href: '/checklists/12-month-wedding-planning-checklist' },
+  { title: 'Pakistani Wedding Checklist', text: 'Review planning tasks for traditional Pakistani wedding celebrations and related arrangements.', label: 'View Checklist', href: '/checklists/pakistani-wedding-checklist' },
+  { title: 'Printable Wedding Planning Checklist', text: 'Keep your wedding to-do list available in a printable format.', label: 'View Checklist', href: '/checklists/printable-wedding-planning-checklist' },
+  { title: 'Wedding Budget Calculator', text: 'Estimate expenses and organize your wedding budget.', label: 'Use Calculator', href: '/tools/budget-calculator' },
+  { title: 'Wedding Checklist Generator', text: 'Organize your wedding tasks with a generated checklist.', label: 'Use Generator', href: generator },
+  { title: 'Wedding Countdown', text: 'Track the time remaining until your wedding date.', label: 'Start Countdown', href: '/tools/wedding-countdown' }
 ];
 
 // Newest posts, one per category so a single seasonal series does not fill the section.
@@ -86,41 +168,25 @@ const posts = (await getCollection('blog'))
   .filter(p => !seen.has(p.category) && seen.add(p.category))
   .slice(0, 6);
 
-const guideTopics = [
-  ['Choosing your wedding venue', '/blog/how-to-choose-wedding-venue'],
-  ['Wedding reception planning', '/checklists/wedding-reception-planning-checklist'],
-  ['Wedding hairstyles', '/blog/hairstyles-for-wedding'],
-  ['Pakistani wedding hairstyles', '/blog/pakistani-wedding-hairstyles'],
-  ['Wedding photography poses', '/blog/wedding-photography-poses-for-beginners'],
-  ['Bridal emergency kit', '/checklists/bridal-emergency-kit-checklist']
-];
-
-const steps = [
-  { title: 'Set Your Wedding Budget', text: 'Talk through what you can spend, your priorities and your expected guest count before making bookings.', link: ['Budget calculator', '/tools/budget-calculator'] },
-  { title: 'Choose Your Wedding Date and Venue', text: 'Weigh season, location, capacity and availability, and compare venues before you sign.', link: ['How to choose a venue', '/blog/how-to-choose-wedding-venue'] },
-  { title: 'Book Your Wedding Vendors', text: 'Compare photographers, caterers, florists and entertainers on packages, reviews, contracts and availability.', link: ['Vendor booking checklist', '/checklists/wedding-vendor-booking-checklist'] },
-  { title: 'Follow Your Wedding Planning Checklist', text: 'Pick the timeline that matches your date and work through it one step at a time.', link: ['Checklist generator', generator] }
-];
-
 const reasons = [
-  ['Free, practical resources', 'The checklists, tools and guides on this site are free to use.'],
-  ['Easy-to-follow checklists', 'Tasks are grouped by timeline, budget and type of celebration.'],
-  ['Helpful planning guides', 'Articles cover venues, guest lists, budgets, style and photography.'],
-  ['Print-friendly planning', 'Keep a paper copy of a checklist page or your guest list in a binder.'],
-  ['An organized approach', 'Move from budget to venue, vendors and wedding day in a sensible order.']
+  ['Keep Track of Wedding Planning Tasks', 'Use checklists to record responsibilities, organize deadlines, and mark completed tasks. Separate large projects into smaller activities so you can review your progress.'],
+  ['Organize Your Wedding Budget', 'Keep estimated expenses, vendor payments, and remaining costs under review. A budget calculator can help you organize spending before making financial commitments.'],
+  ['Manage Your Guest List', 'Maintain guest information and review invitation responses. A guest list manager can help you keep the information organized as your plans develop.'],
+  ['Follow Your Wedding Planning Timeline', 'Arrange tasks according to your wedding date. Set deadlines for bookings, payments, invitations, outfit fittings, and final confirmations.'],
+  ['Access Checklists and Tools Online', 'Choose from planning checklists, online tools, and wedding guides according to the task you need to complete. You do not have to use every resource; start with the ones that match your wedding plans.']
 ];
 
-const faqs = [
-  ['When should I start planning my wedding?', 'Many couples start 12 to 18 months ahead because popular venues and vendors can book early. A shorter engagement can work if you decide your priorities quickly and stay flexible about dates.'],
-  ['What should be included in a wedding planning checklist?', 'Cover your budget, date and venue, guest list, vendors, attire, invitations and RSVPs, ceremony and reception details, legal paperwork, the wedding-day schedule and final confirmations.'],
-  ['How much should I budget for a wedding?', 'It depends on your location, guest count, venue, services and priorities. Start with a total you can comfortably afford, divide it into categories and keep some money aside for unexpected costs.'],
-  ['How do I plan a wedding in six months?', 'Fix your budget, guest count and venue first. Then book essential vendors, order attire with delivery times in mind, send invitations early and review your remaining tasks every week.'],
-  ['What wedding vendors should I book first?', 'Start with the ones whose availability limits your date: usually the venue, then the caterer, photographer and officiant. Priorities differ if a particular service matters most to you.'],
-  ['Are wedding planning checklists free?', 'Yes. The checklists and online planning tools on this site are free to use.'],
-  ['Can I download and print the wedding checklist?', 'You can print a checklist page from your browser using Print, and save it as a PDF if your browser offers that option. The checklist generator also has print and CSV export options.'],
-  ['How do I create a wedding planning timeline?', 'Start with your wedding date and work backward, adding milestones such as venue booking, vendor confirmations, invitations, fittings and final arrangements.'],
-  ['What is a wedding planning dashboard?', 'It is one central place to check your planning progress and reach your budget, checklist, guest list and calendar tools.'],
-  ['How can I organize my wedding guest list online?', 'Use the guest list manager to record guest details, track invitations and RSVP responses, and arrange seating.']
+const faqs: [string, Rich][] = [
+  ['What is a wedding planning checklist?', 'A wedding planning checklist is a list of tasks and responsibilities that helps couples organize wedding preparations. It can include budgeting, venue booking, vendor selection, guest management, invitations, outfits, and wedding-day arrangements.'],
+  ['When should I start using a wedding planning checklist?', 'Start using a wedding planning checklist as soon as you begin making wedding arrangements. An early start gives you more time to research venues, compare vendors, manage expenses, and organize important deadlines.'],
+  ['What should be included in a wedding planning checklist?', 'A complete wedding planning checklist should include the wedding budget, date and venue, guest list, vendor bookings, outfits, invitations, catering, decorations, transportation, ceremony schedule, and final wedding-day preparations.'],
+  ['How do I plan a wedding on a budget?', 'Set a total spending limit and divide the amount across major wedding expenses. Compare vendor packages, track deposits and final payments, and review your spending before confirming additional arrangements.'],
+  ['Can I plan a wedding without a wedding planner?', 'Yes. Couples can organize many wedding preparations themselves with checklists, timelines, budget trackers, and help from family or trusted people. The amount of coordination required depends on the size and type of wedding.'],
+  ['Are free wedding planning checklists available online?', ['Yes. You can use online wedding planning checklists and printable resources to organize tasks. Explore the ', ['Wedding Planning Checklists', '#checklists'], ' section to find options for different timelines and wedding types.']],
+  ['How do I create a wedding planning timeline?', ['Start with your wedding date and work backwards. Add deadlines for venue booking, vendor arrangements, invitations, outfit fittings, payments, and final confirmations. Use the ', ['Timeline Generator', '/tools/timeline-generator'], ' to organize your schedule.']],
+  ['What wedding planning tools can help me stay organized?', 'Useful tools include a wedding budget calculator, guest list manager, checklist generator, countdown, planning calendar, and timeline generator. Choose tools based on the information you need to manage.'],
+  ['Which wedding checklist should I use if I have only three months?', ['Use a checklist designed for a shorter planning period. The ', ['3-Month Wedding Planning Checklist', '/checklists/3-month-wedding-planning-checklist'], ' can help you review bookings, guest arrangements, payments, and final preparations.']],
+  ['How can I organize a destination wedding?', ['Start by reviewing travel requirements, accommodation, venue availability, guest transportation, vendor arrangements, and local event requirements. Use a ', ['Destination Wedding Checklist', '/checklists/destination-wedding-checklist'], ' to organize the details.']]
 ];
 
 const schema = JSON.stringify({
@@ -129,7 +195,7 @@ const schema = JSON.stringify({
     { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Wedding Planning Checklists', publisher: { '@id': `${SITE}/#organization` } },
     { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Wedding Planning Checklists', url: `${SITE}/`, logo: `${SITE}/logo.png` },
     { '@type': 'WebPage', '@id': `${SITE}/#webpage`, url: `${SITE}/`, name: title, description, isPartOf: { '@id': `${SITE}/#website` }, datePublished: publishDate, dateModified: modifiedDate },
-    { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+    { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }
   ]
 });
 ---
@@ -149,11 +215,12 @@ const schema = JSON.stringify({
       <section class="bg-[#FAF8F5]">
         <div class="hp-wrap grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-20">
           <div class="space-y-6">
-            <h1 class="text-[2rem] leading-[1.15] sm:text-5xl lg:text-[3.25rem]">Your Complete Wedding Planning Checklist – Plan Your Dream Wedding With Confidence</h1>
-            <p class="hp-lead">Planning your wedding doesn't have to feel overwhelming. Explore free wedding planning checklists, practical timelines, printable resources and helpful guides to organize every detail of your special day.</p>
+            <h1 class="text-[2rem] leading-[1.15] sm:text-5xl lg:text-[3.25rem]">Your Complete Wedding Planning Checklist and Planning Resources</h1>
+            <p class="hp-lead">Planning a wedding involves many decisions, deadlines, people, and expenses. From choosing a venue and setting a budget to managing invitations and preparing for the wedding day, every stage requires attention.</p>
+            <p class="font-semibold">Start planning with a clear list of tasks and a timeline that works for your wedding.</p>
             <div class="flex flex-col gap-3 sm:flex-row">
-              <a href="#checklist-tool" class="hp-btn hp-btn-primary">Get Your Free Wedding Checklist</a>
-              <a href="/blog" class="hp-btn hp-btn-secondary">Explore Planning Guides</a>
+              <a href="#checklists" class="hp-btn hp-btn-primary">Explore Wedding Checklists</a>
+              <a href="#tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
             </div>
             <ul class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[#EAE5DF] pt-5 text-sm font-medium">
               {['Free Planning Resources', 'Easy-to-Follow Timelines', 'Print-Friendly Checklists'].map(t => <li><span aria-hidden="true" class="mr-1.5 text-[#8A5F4B]">✓</span>{t}</li>)}
@@ -161,6 +228,29 @@ const schema = JSON.stringify({
           </div>
           <img src="/images/home/hero-1200.webp" srcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" sizes="(min-width: 1024px) 560px, 100vw" width="1200" height="900" fetchpriority="high" alt="Flat lay of a wedding planning checklist, budget spreadsheet on a laptop, invitations and flowers" class="aspect-[4/3] w-full rounded-xl object-cover shadow-md" />
         </div>
+      </section>
+
+      <!-- Introduction -->
+      <section class="mx-auto max-w-3xl space-y-4 px-4 pt-12 text-center sm:px-6 lg:pt-16">
+        <p class="hp-lead">A wedding planning checklist helps you organize these tasks in a clear order. Whether you are planning a large celebration, a small wedding, a destination event, or a traditional Pakistani or Indian wedding, the right checklist can help you keep track of what needs to be done.</p>
+        <p class="hp-lead">At Wedding Planning Checklists, you can find wedding checklists, planning timelines, online tools, and practical guides to help organize your plans. Start with a checklist that matches your wedding date, explore tools for managing important details, and use our guides when you need help with a particular decision.</p>
+      </section>
+
+      <!-- How to start -->
+      <section class="hp-wrap hp-section">
+        <div class="hp-head">
+          <h2>How to Start Planning Your Wedding</h2>
+          <p class="hp-lead">Starting wedding planning can feel confusing when you have several decisions to make at once. Begin with the main details, then organize smaller tasks around your wedding date.</p>
+        </div>
+        <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {startSteps.map((step, i) => (
+            <li class={`hp-card gap-3 p-5 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
+              <h3 class="text-xl">{step.title}</h3>
+              {step.text.map(t => <p class="hp-muted">{t}</p>)}
+              {step.link && <p class="mt-auto text-[15px] leading-relaxed">{parts(step.link).map(p => typeof p === 'string' ? p : <a href={p[1]} class="font-semibold text-[#8A5F4B] underline underline-offset-2">{p[0]}</a>)}</p>}
+            </li>
+          ))}
+        </ol>
       </section>
 
       <!-- Live checklist tool (same component and saved data as the generator page) -->
@@ -175,38 +265,26 @@ const schema = JSON.stringify({
         <p class="mt-3 text-center"><a href={generator} class="hp-link">Open the checklist generator full page →</a></p>
       </section>
 
-      <!-- Introduction -->
-      <section class="hp-wrap hp-section grid gap-10 lg:grid-cols-2">
-        <div class="space-y-5">
-          <h2>Everything You Need to Plan Your Wedding in One Place</h2>
-          <p class="hp-lead">A well-organized wedding starts with a clear plan. Our resources help you keep track of tasks, deadlines, appointments and decisions from engagement to the wedding day.</p>
-          <p class="hp-lead">Whether you're planning 18 months ahead or preparing for a wedding in just a few months, choose a checklist, add your dates and focus on what needs to be done next.</p>
-          <a href="#checklists" class="hp-link">Explore wedding checklists →</a>
-        </div>
-        <div class="rounded-xl border border-[#EAE5DF] bg-[#FAF8F5] p-6 sm:p-8">
-          <h3 class="text-xl">What your wedding planning checklist can include</h3>
-          <ul class="mt-4 grid gap-3 text-[15px]">
-            {checklistTasks.map(t => <li class="flex gap-3"><span aria-hidden="true" class="text-[#8A5F4B]">✓</span><span>{t}</span></li>)}
-          </ul>
-        </div>
-      </section>
-
       <!-- Checklists -->
       <span id="categorized-checklists" class="hp-anchor block"></span>
       <section id="checklists" class="hp-anchor bg-[#FAF8F5]">
         <div class="hp-wrap hp-section">
           <div class="hp-head">
-            <h2>Wedding Planning Checklists for Every Timeline</h2>
-            <p class="hp-lead">Every couple has a different engagement, budget and planning style. Start with the schedule closest to yours.</p>
+            <h2>Find the Right Wedding Planning Checklist for Your Needs</h2>
+            <p class="hp-lead">Every wedding has different requirements. Some couples need a complete year-long planning guide, while others need a short checklist for a wedding taking place within a few months.</p>
+            <p class="hp-lead">Explore wedding planning checklists by timeline, wedding type, and specific planning task.</p>
           </div>
+
+          <h3 class="text-2xl sm:text-3xl">Wedding Planning Checklists by Timeline</h3>
+          <p class="hp-lead mt-3 mb-6">Choose a checklist according to the time remaining before your wedding:</p>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {checklists.map(c => (
               <article class="hp-card overflow-hidden">
                 <img src={`/images/home/${c.img}-640.webp`} width="640" height="480" loading="lazy" decoding="async" alt={c.alt} class="aspect-[4/3] w-full object-cover" />
                 <div class="flex flex-1 flex-col gap-3 p-5">
-                  <h3 class="text-xl">{c.title}</h3>
+                  <h4 class="text-xl">{c.title}</h4>
                   <p class="hp-muted">{c.text}</p>
-                  <a href={c.href} class="hp-link mt-auto">Explore Checklist <span class="sr-only">: {c.title}</span> →</a>
+                  <a href={c.href} class="hp-link mt-auto">View Checklist <span class="sr-only">: {c.title}</span> →</a>
                 </div>
               </article>
             ))}
@@ -230,30 +308,29 @@ const schema = JSON.stringify({
             </ul>
           </div>
 
-          <div class="mt-14">
-            <h3 class="text-2xl sm:text-3xl">Find the Right Wedding Planning Timeline</h3>
-            <p class="hp-lead mt-3 max-w-2xl">Timelines divide large tasks into manageable steps.</p>
-            <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {timelines.map(t => (
-                <li class="hp-card p-5">
-                  <h4 class="text-lg"><a href={t.href} class="hover:text-[#8A5F4B] hover:underline">{t.title}</a></h4>
-                  <p class="hp-muted mt-2">{t.text}</p>
-                </li>
-              ))}
-              <li class="hp-card justify-center bg-[#F4E8E6] p-5"><a href="/tools/wedding-planning-timeline" class="hp-link !text-[#292522]">Explore the planning timeline tool →</a></li>
-            </ul>
-          </div>
-
           <div class="mt-14 grid items-center gap-8 lg:grid-cols-2">
             <div class="space-y-4">
-              <h3 class="text-2xl sm:text-3xl">Pakistani, Indian and Cultural Wedding Checklists</h3>
-              <p class="hp-lead">Wedding traditions differ from one culture to another. These checklists help you organize engagement events, pre-wedding functions, the ceremony and the reception around your family's customs.</p>
-              <ul class="space-y-1">
-                <li><a href="/checklists/pakistani-wedding-checklist" class="hp-link">Pakistani and Muslim wedding checklist →</a></li>
-                <li><a href="/checklists/indian-wedding-checklist" class="hp-link">Indian wedding planning checklist →</a></li>
+              <h3 class="text-2xl sm:text-3xl">Wedding Checklists by Wedding Type</h3>
+              <p class="hp-lead">Different wedding styles require different preparations. Find a checklist that reflects the type of celebration you are organizing.</p>
+              <ul class="divide-y divide-[#EAE5DF] border-y border-[#EAE5DF]">
+                {typeChecklists.map(([label, href, text]) => <li class="py-2"><a href={href} class="hp-link">{label} →</a><p class="hp-muted">{text}</p></li>)}
               </ul>
             </div>
             <img src="/images/home/cultural-1000.webp" srcset="/images/home/cultural-640.webp 640w, /images/home/cultural-1000.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Evening South Asian wedding venue with draped fabric, string lights and marigold flowers" class="aspect-[4/3] w-full rounded-xl object-cover" />
+          </div>
+
+          <div class="mt-14">
+            <h3 class="text-2xl sm:text-3xl">Wedding Checklists for Specific Tasks</h3>
+            <p class="hp-lead mt-3">Use a task-based checklist when you need help with one part of wedding preparation.</p>
+            <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {taskChecklists.map(([label, href]) => <li class="hp-card px-5 py-2"><a href={href} class="hp-link">{label} →</a></li>)}
+            </ul>
+          </div>
+
+          <div class="mt-14 rounded-xl border border-[#EAE5DF] bg-white p-5 sm:p-8">
+            <h3 class="text-2xl">Printable Wedding Planning Checklist</h3>
+            <p class="hp-muted mt-3">Prefer a checklist that you can print and use on paper? Use the <a href="/checklists/printable-wedding-planning-checklist" class="font-semibold text-[#8A5F4B] underline underline-offset-2">Printable Wedding Planning Checklist</a> to keep wedding tasks together and track completed items.</p>
+            <a href={allGuide} class="hp-btn hp-btn-secondary mt-4">View All Wedding Planning Checklists</a>
           </div>
         </div>
       </section>
@@ -261,15 +338,16 @@ const schema = JSON.stringify({
       <!-- Tools -->
       <section id="tools" class="hp-anchor hp-wrap hp-section">
         <div class="hp-head">
-          <h2>Make Wedding Planning Easier With Free Tools</h2>
-          <p class="hp-lead">Replace scattered notes with online tools for tasks, money, guests and dates.</p>
+          <h2>Free Online Wedding Planning Tools</h2>
+          <p class="hp-lead">Wedding planning involves more than keeping a to-do list. You may need to calculate expenses, manage guest information, track deadlines, and prepare a schedule for the wedding day.</p>
+          <p class="hp-lead">Our online wedding planning tools help you organize these details in one place.</p>
         </div>
         <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {tools.map(t => (
             <li class="hp-card gap-3 p-5">
               <h3 class="text-xl">{t.title}</h3>
               <p class="hp-muted">{t.text}</p>
-              <a href={t.href} class="hp-link mt-auto">Open tool <span class="sr-only">: {t.title}</span> →</a>
+              <a href={t.href} class="hp-link mt-auto">{t.label} →</a>
             </li>
           ))}
         </ul>
@@ -290,31 +368,29 @@ const schema = JSON.stringify({
         </div>
       </section>
 
-      <!-- Printable resources -->
-      <section id="templates" class="hp-anchor bg-[#FAF8F5]">
-        <div class="hp-wrap hp-section">
-          <div class="hp-head">
-            <h2>Free Printable Wedding Planning Resources</h2>
-            <p class="hp-lead">Prefer paper or a binder? Here is exactly what each resource gives you today.</p>
-          </div>
-          <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {resources.map(r => (
-              <li class="hp-card gap-3 p-5">
-                <h3 class="text-xl">{r.title}</h3>
-                <p class="hp-muted">{r.text}</p>
-                <a href={r.href} class="hp-link mt-auto">{r.label} →</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <!-- Guides -->
       <section class="hp-wrap hp-section">
         <div class="hp-head">
-          <h2>Wedding Planning Tips and Guides</h2>
-          <p class="hp-lead">Practical advice and ideas for different parts of your celebration.</p>
+          <h2>Wedding Planning Guides, Ideas, and Inspiration</h2>
+          <p class="hp-lead">Some wedding decisions require more than a checklist. You may need ideas for decorations, outfits, photography, hairstyles, venues, or guest arrangements.</p>
+          <p class="hp-lead">Explore our wedding planning guides to find practical information and inspiration for different parts of your celebration.</p>
         </div>
+        <div class="mb-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {guides.map(g => (
+            <div class="hp-card gap-3 p-5">
+              <h3 class="text-xl">{g.title}</h3>
+              <p class="hp-muted">{g.text}</p>
+              {g.list && (
+                <div>
+                  <p class="text-[15px] font-semibold">Read our guides:</p>
+                  <ul>{g.list.map(([label, href]) => <li><a href={href} class="hp-link">{label} →</a></li>)}</ul>
+                </div>
+              )}
+              {g.links && <p class="text-[15px] leading-relaxed">{parts(g.links).map(p => typeof p === 'string' ? p : <a href={p[1]} class="font-semibold text-[#8A5F4B] underline underline-offset-2">{p[0]}</a>)}</p>}
+            </div>
+          ))}
+        </div>
+        <h3 class="mb-5 text-2xl">Latest Wedding Articles</h3>
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map(p => (
             <article class="hp-card overflow-hidden">
@@ -327,54 +403,71 @@ const schema = JSON.stringify({
             </article>
           ))}
         </div>
-        <div class="mt-8 rounded-xl border border-[#EAE5DF] p-5 sm:p-6">
-          <h3 class="text-xl">Browse by topic</h3>
-          <ul class="mt-3 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-            {guideTopics.map(([label, href]) => <li><a href={href} class="hp-link">{label} →</a></li>)}
-          </ul>
-          <a href="/blog" class="hp-btn hp-btn-secondary mt-4">Explore All Wedding Guides</a>
+        <div class="mt-8 text-center">
+          <a href="/blog" class="hp-btn hp-btn-secondary">Explore All Wedding Planning Guides</a>
         </div>
       </section>
 
-      <!-- Process -->
+      <!-- Timeline -->
       <section class="bg-[#FAF8F5]">
         <div class="hp-wrap hp-section">
           <div class="hp-head">
-            <h2>How to Start Planning Your Wedding</h2>
-            <p class="hp-lead">You don't have to finish everything at once. Focus on one step at a time.</p>
+            <h2>Plan Your Wedding with a Step-by-Step Timeline</h2>
+            <p class="hp-lead">A wedding planning timeline helps you divide responsibilities according to the time remaining before the event. The exact schedule depends on your wedding date, location, budget, and the availability of vendors.</p>
+            <p class="hp-lead">Use these stages as a general starting point.</p>
           </div>
-          <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
+          <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {stages.map(([stage, tasks]) => (
               <li class="hp-card gap-3 p-5">
-                <span aria-hidden="true" class="hp-serif flex h-11 w-11 items-center justify-center rounded-full bg-[#F4E8E6] text-lg font-semibold">{i + 1}</span>
-                <h3 class="text-xl">{s.title}</h3>
-                <p class="hp-muted">{s.text}</p>
-                <a href={s.link[1]} class="hp-link mt-auto">{s.link[0]} →</a>
+                <h3 class="text-xl">{stage}</h3>
+                <ul class="list-disc space-y-1.5 pl-5">{tasks.map(t => <li class="hp-muted">{t}</li>)}</ul>
               </li>
             ))}
           </ol>
+          <div class="mt-8 space-y-3 text-center">
+            <a href="/tools/timeline-generator" class="hp-btn hp-btn-primary">Create Your Wedding Planning Timeline</a>
+            <p class="hp-muted">Detailed guides: <a href="/blog/18-month-wedding-planning-timeline" class="hp-link">18-Month Wedding Planning Timeline</a> · <a href="/blog/14-month-wedding-planning-timeline" class="hp-link">14-Month Wedding Planning Timeline</a></p>
+          </div>
         </div>
       </section>
 
-      <!-- Why -->
-      <section class="hp-wrap hp-section grid gap-10 lg:grid-cols-2">
-        <div class="space-y-5">
-          <h2>A Simpler Way to Plan Your Special Day</h2>
-          <p class="hp-lead">Wedding Planning Checklists is an online resource for couples looking for practical ways to organize their preparations.</p>
-          <p class="hp-lead">Our goal is to help you find useful information and plan a celebration that reflects your own style, traditions and priorities.</p>
-          <a href="/about-us" class="hp-link">About Wedding Planning Checklists →</a>
+      <!-- Popular resources -->
+      <section id="templates" class="hp-anchor hp-wrap hp-section">
+        <div class="hp-head">
+          <h2>Popular Wedding Planning Checklists and Tools</h2>
+          <p class="hp-lead">Not sure where to begin? Start with one of these popular planning resources.</p>
         </div>
-        <ul class="divide-y divide-[#EAE5DF] border-y border-[#EAE5DF]">
-          {reasons.map(([t, d]) => (
-            <li class="py-4"><h3 class="text-lg">{t}</h3><p class="hp-muted mt-1">{d}</p></li>
+        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {popular.map(r => (
+            <li class="hp-card gap-3 p-5">
+              <h3 class="text-xl">{r.title}</h3>
+              <p class="hp-muted">{r.text}</p>
+              <a href={r.href} class="hp-link mt-auto">{r.label} <span class="sr-only">: {r.title}</span> →</a>
+            </li>
           ))}
         </ul>
       </section>
 
-      <!-- FAQ -->
+      <!-- Why -->
       <section class="bg-[#FAF8F5]">
+        <div class="hp-wrap hp-section grid gap-10 lg:grid-cols-2">
+          <div class="space-y-5">
+            <h2>Why Use Our Wedding Planning Resources?</h2>
+            <p class="hp-lead">A clear planning system can make it easier to manage wedding tasks, deadlines, and expenses. Wedding Planning Checklists brings together different resources so you can choose the ones that match your requirements.</p>
+            <a href="/about-us" class="hp-link">About Wedding Planning Checklists →</a>
+          </div>
+          <ul class="divide-y divide-[#EAE5DF] border-y border-[#EAE5DF]">
+            {reasons.map(([t, d]) => (
+              <li class="py-4"><h3 class="text-lg">{t}</h3><p class="hp-muted mt-1">{d}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section>
         <div class="hp-section mx-auto max-w-3xl px-4 sm:px-6">
-          <h2 class="mb-8 text-center">Frequently Asked Questions About Wedding Planning</h2>
+          <h2 class="mb-8 text-center">Wedding Planning Checklist FAQs</h2>
           <div class="space-y-3">
             {faqs.map(([q, a]) => (
               <details class="group rounded-xl border border-[#EAE5DF] bg-white">
@@ -382,7 +475,7 @@ const schema = JSON.stringify({
                   <h3 class="text-lg">{q}</h3>
                   <span aria-hidden="true" class="text-2xl text-[#8A5F4B] group-open:rotate-45">+</span>
                 </summary>
-                <p class="px-5 pb-5 text-[15px] leading-relaxed">{a}</p>
+                <p class="px-5 pb-5 text-[15px] leading-relaxed">{parts(a).map(p => typeof p === 'string' ? p : <a href={p[1]} class="font-semibold text-[#8A5F4B] underline underline-offset-2">{p[0]}</a>)}</p>
               </details>
             ))}
           </div>
@@ -392,11 +485,15 @@ const schema = JSON.stringify({
       <!-- Closing CTA (no email form: no subscription service is configured) -->
       <section class="hp-wrap hp-section">
         <div class="rounded-xl bg-[#F4E8E6] px-5 py-12 text-center sm:px-10">
-          <h2>Get Your Wedding Planning Checklist</h2>
-          <p class="mx-auto mt-4 max-w-2xl leading-relaxed">Build a checklist around your wedding date to organize every part of your special day. No email address is needed on this page.</p>
+          <h2>Start Planning Your Wedding Today</h2>
+          <div class="mx-auto mt-4 max-w-2xl space-y-3 leading-relaxed">
+            <p>Wedding planning becomes easier to manage when you know which tasks need attention and when they need to be completed.</p>
+            <p>Start with a wedding planning checklist that matches your timeline. Use online tools to organize your budget, guest list, and schedule. Explore our guides for ideas about venues, decorations, outfits, and photography.</p>
+            <p>Choose the resources that fit your plans and keep your wedding preparations organized from the first decision to the wedding day.</p>
+          </div>
           <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href={generator} class="hp-btn hp-btn-primary">Get Your Free Wedding Planning Checklist</a>
-            <a href="/tools/wedding-planning-dashboard" class="hp-btn hp-btn-secondary">Open the Planning Dashboard</a>
+            <a href="#checklists" class="hp-btn hp-btn-primary">Find Your Wedding Checklist</a>
+            <a href="#tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
           </div>
         </div>
       </section>
