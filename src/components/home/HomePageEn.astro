@@ -225,8 +225,8 @@ const schema = JSON.stringify({
             <p class="hp-lead">Planning a wedding involves many decisions, deadlines, people, and expenses. From choosing a venue and setting a budget to managing invitations and preparing for the wedding day, every stage requires attention.</p>
             <p class="font-semibold">Start planning with a clear list of tasks and a timeline that works for your wedding.</p>
             <div class="flex flex-col gap-3 sm:flex-row">
-              <a href="#checklists" class="hp-btn hp-btn-primary">Explore Wedding Checklists</a>
-              <a href="#tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
+              <a href="/checklists" class="hp-btn hp-btn-primary">Explore Wedding Checklists</a>
+              <a href="/tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
             </div>
             <ul class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[#EAE5DF] pt-5 text-sm font-medium">
               {['Free Planning Resources', 'Easy-to-Follow Timelines', 'Print-Friendly Checklists'].map(t => <li><span aria-hidden="true" class="mr-1.5 text-[#8A5F4B]">✓</span>{t}</li>)}
@@ -289,7 +289,7 @@ const schema = JSON.stringify({
               <p class="hp-lead">Every wedding has different requirements. Some couples need a complete year-long planning guide, while others need a short checklist for a wedding taking place within a few months.</p>
               <p class="hp-lead">Explore wedding planning checklists by timeline, wedding type, and specific planning task.</p>
             </div>
-            <a href={allGuide} class="hp-btn hp-btn-secondary shrink-0">View All Wedding Planning Checklists</a>
+            <a href="/checklists" class="hp-btn hp-btn-secondary shrink-0">View All Wedding Planning Checklists</a>
           </div>
 
           <h3 class="text-2xl sm:text-3xl">Wedding Planning Checklists by Timeline</h3>
@@ -359,10 +359,13 @@ const schema = JSON.stringify({
 
       <!-- Tools -->
       <section id="tools" class="hp-anchor hp-wrap hp-section">
+        <div class="hp-head-row">
         <div class="hp-head">
           <h2>Free Online Wedding Planning Tools</h2>
           <p class="hp-lead">Wedding planning involves more than keeping a to-do list. You may need to calculate expenses, manage guest information, track deadlines, and prepare a schedule for the wedding day.</p>
           <p class="hp-lead">Our online wedding planning tools help you organize these details in one place.</p>
+        </div>
+          <a href="/tools" class="hp-btn hp-btn-secondary shrink-0">View All Planning Tools</a>
         </div>
         <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {tools.map(t => (
@@ -525,8 +528,8 @@ const schema = JSON.stringify({
             <p>Choose the resources that fit your plans and keep your wedding preparations organized from the first decision to the wedding day.</p>
           </div>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="#checklists" class="hp-btn hp-btn-primary">Find Your Wedding Checklist</a>
-            <a href="#tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
+            <a href="/checklists" class="hp-btn hp-btn-primary">Find Your Wedding Checklist</a>
+            <a href="/tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
           </div>
         </div>
       </section>
