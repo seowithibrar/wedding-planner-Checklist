@@ -18,11 +18,15 @@ const { t, common, home, tools } = useTranslations(currentLang);
 const siteUrl = 'https://www.weddingplanningchecklists.org';
 const currentCanonical = currentLang === DEFAULT_LANGUAGE ? `${siteUrl}/` : `${siteUrl}/${currentLang}`;
 
+// Arabic and Spanish are indexed, so they need their own title and description
+const localizedSeo = currentLang === 'ar' || currentLang === 'es' ? home.seo : null;
+const localizedTitle = localizedSeo?.title.replace(' (2026)', '');
+
 const seo = {
-  title: 'Wedding Planning Checklist, Timelines & Free Tools',
-  description: 'Free wedding planning checklist, step-by-step guide, budget calculator & 8 planning tools. Timelines for every stage, incl. Pakistani & Indian weddings.',
-  ogTitle: 'Wedding Planning Checklist & Free Wedding Planning Tools',
-  ogDescription: 'Plan your wedding step by step with a free checklist, budget calculator, timelines, and 8 interactive tools — including Pakistani and Indian wedding checklists.',
+  title: localizedTitle || 'Wedding Planning Checklist, Timelines & Free Tools',
+  description: localizedSeo?.description || 'Free wedding planning checklist, step-by-step guide, budget calculator & 8 planning tools. Timelines for every stage, incl. Pakistani & Indian weddings.',
+  ogTitle: localizedTitle || 'Wedding Planning Checklist & Free Wedding Planning Tools',
+  ogDescription: localizedSeo?.description || 'Plan your wedding step by step with a free checklist, budget calculator, timelines, and 8 interactive tools — including Pakistani and Indian wedding checklists.',
   canonical: currentCanonical,
   publishDate: '2024-01-01T00:00:00Z',
   modifiedDate: '2026-09-17T00:00:00Z'
@@ -241,7 +245,7 @@ const combinedSchema = JSON.stringify(schemaGraph);
           <span class="text-xs font-bold uppercase tracking-wider text-[#B76E79] bg-[#FCECF0] px-3.5 py-1 rounded-full">
             Our Mission & Planning Ecosystem
           </span>
-          <h2 class="text-2xl sm:text-4xl font-black text-[#1A1A1A] font-serif">
+          <h2 class="text-2xl sm:text-4xl font-black text-[#1A1A1A] font-serif break-words">
             What Is WeddingPlanningChecklists.org?
           </h2>
           <p class="text-slate-600 text-base sm:text-lg leading-relaxed">

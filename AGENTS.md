@@ -183,3 +183,16 @@ Only publish after achieving a complete content match.
 8. Always prioritize helpful, original content.
 9. Every article should be the best resource on its topic.
 10. If uncertain, stop and request clarification instead of publishing incorrect content.
+
+---
+
+# SEO Operating Guide
+
+Before any SEO or content task, read `docs/seo/MASTER_SEO_GUIDE.md` and follow its phase sequence:
+Understand → Discover → Plan → Draft → Validate → Approve → Publish → Monitor.
+
+- Do not publish, delete, redirect, or change canonical, hreflang or sitemap settings without approval.
+- Do not invent facts, tool features, statistics, downloads or claims.
+- Check the existing URLs before creating a new one.
+- Files the guide names that do not exist yet (for example `docs/seo/SITE_PROFILE.md`) count as unknown; create them only from verified data.
+- If this file and the guide conflict, this file wins.

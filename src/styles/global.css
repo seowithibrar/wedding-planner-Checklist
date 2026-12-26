@@ -303,6 +303,27 @@
   transition: background-color 0.2s ease;
 }
 
+/* Mobile: fit content tables inside the screen so no column is cut off or hidden */
+@media (max-width: 640px) {
+  .article-content th,
+  .article-content td {
+    padding: 0.5rem 0.4rem;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Five or more columns need a tighter fit */
+  .article-content table:has(tr > :nth-child(5)) th,
+  .article-content table:has(tr > :nth-child(5)) td {
+    padding: 0.4rem 0.2rem;
+    font-size: 0.65rem;
+    text-transform: none;
+  }
+}
+
 /* Image Styling */
 .article-content img {
   border-radius: 1rem;
