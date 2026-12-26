@@ -1,0 +1,31 @@
+/* Shared by the English homepage and the /tools hub. Everything is scoped to .hp */
+.hp { font-family: 'Inter', system-ui, sans-serif; }
+.hp h1, .hp h2, .hp h3, .hp h4, .hp .hp-serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+.hp h1, .hp h2 { text-wrap: balance; }
+.hp h2 { font-size: 1.75rem; line-height: 1.2; }
+@media (min-width: 640px) { .hp h2 { font-size: 2.25rem; } }
+.hp-wrap { max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .hp-wrap { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .hp-wrap { padding-inline: 2rem; } }
+.hp-section { padding-block: 3.5rem; }
+@media (min-width: 1024px) { .hp-section { padding-block: 5.5rem; } }
+.hp-anchor { scroll-margin-top: 5rem; }
+.hp-head { max-width: 42rem; margin: 0 0 2.5rem; text-align: left; display: grid; gap: .75rem; }
+.hp-head-row { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-bottom: 2.5rem; }
+.hp-head-row .hp-head { margin: 0; }
+@media (min-width: 768px) { .hp-head-row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 2rem; } }
+.hp-lead { font-size: 1.0625rem; line-height: 1.7; color: #6B6561; }
+.hp-muted { font-size: .9375rem; line-height: 1.65; color: #6B6561; }
+.hp-card { display: flex; flex-direction: column; border: 1px solid #EAE5DF; border-radius: 12px; background-color: #fff; box-shadow: 0 1px 3px rgb(41 37 34 / .05); }
+.hp-card.bg-\[\#F4E8E6\] { background-color: #F4E8E6; }
+.hp-link { display: inline-block; padding-block: .6rem; font-size: .9375rem; font-weight: 600; color: #8A5F4B; }
+.hp-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .625rem 1.5rem; border-radius: 8px; border: 1px solid transparent; font-size: .9375rem; font-weight: 600; text-align: center; }
+.hp-btn-primary { background: #8A5F4B; color: #fff; }
+.hp-btn-primary:hover { background: #292522; }
+.hp-btn-secondary { background: #fff; color: #292522; border-color: #B58A75; }
+.hp-btn-secondary:hover { background: #FAF8F5; }
+.hp .hp-tool h2 { font-size: 1.375rem; line-height: 1.3; }
+.hp .hp-tool button[class~="bg-[#B76E79]"]:not(:disabled) { background-color: #8A5F4B; }
+.hp .hp-tool:focus-visible,
+.hp a:focus-visible, .hp button:focus-visible, .hp summary:focus-visible, .hp input:focus-visible { outline: 2px solid #292522; outline-offset: 2px; }

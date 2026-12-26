@@ -21,7 +21,8 @@ const languageOptions = Object.values(SUPPORTED_LANGUAGES).map((lang) => ({
   name: lang.name,
   nativeName: lang.nativeName,
   dir: lang.dir,
-  targetUrl: `${localizeUrl(pathname, lang.code)}${search}`,
+  // The /tools and /checklists hubs are English only, so other languages go to their homepage
+  targetUrl: `${localizeUrl(['/tools', '/checklists'].includes(stripLangPrefix(pathname).replace(/\/$/, '')) && lang.code !== DEFAULT_LANGUAGE ? '/' : pathname, lang.code)}${search}`,
   isActive: lang.code === currentLang
 }));
 ---
