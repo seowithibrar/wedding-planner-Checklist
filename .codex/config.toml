@@ -1,0 +1,5 @@
+[mcp_servers.euro-immigration-consultants-pvt-elementor]
+url = "https://euroimmiconsultant.pk/wp-json/elementor/mcp/"
+
+[mcp_servers.euro-immigration-consultants-pvt-elementor.http_headers]
+Authorization = "Basic SWJyYXI6NURDZFNIaUUxcVRwdWU4RG5aYUl0b200"
