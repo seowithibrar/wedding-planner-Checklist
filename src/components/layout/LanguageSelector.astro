@@ -16,7 +16,7 @@ const currentLangConfig = SUPPORTED_LANGUAGES[currentLang] || SUPPORTED_LANGUAGE
 const pathname = Astro.url.pathname;
 const search = Astro.url.search || '';
 
-const languageOptions = Object.values(SUPPORTED_LANGUAGES).map((lang) => ({
+const languageOptions = Object.values(SUPPORTED_LANGUAGES).filter((lang) => ['en', 'es', 'ar'].includes(lang.code) || lang.code === currentLang).map((lang) => ({
   code: lang.code,
   name: lang.name,
   nativeName: lang.nativeName,

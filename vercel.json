@@ -30,6 +30,86 @@
   ],
   "redirects": [
     {
+      "source": "/blog/christmas-wedding-first-look-photo-ideas",
+      "destination": "/blog/20-christmas-wedding-photo-poses",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-first-look-photo-ideas",
+      "destination": "/:lang/blog/20-christmas-wedding-photo-poses",
+      "permanent": true
+    },
+    {
+      "source": "/blog/candid-christmas-wedding-photo-moments",
+      "destination": "/blog/20-christmas-wedding-photo-poses",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/candid-christmas-wedding-photo-moments",
+      "destination": "/:lang/blog/20-christmas-wedding-photo-poses",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-wedding-bridal-party-photo-ideas",
+      "destination": "/blog/christmas-wedding-family-photo-list",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-bridal-party-photo-ideas",
+      "destination": "/:lang/blog/christmas-wedding-family-photo-list",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-wedding-detail-photo-shot-list",
+      "destination": "/blog/christmas-wedding-family-photo-list",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-detail-photo-shot-list",
+      "destination": "/:lang/blog/christmas-wedding-family-photo-list",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-wedding-tree-photo-ideas",
+      "destination": "/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-tree-photo-ideas",
+      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-wedding-fairy-light-photo-ideas",
+      "destination": "/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-fairy-light-photo-ideas",
+      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-wedding-photo-booth-ideas",
+      "destination": "/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-photo-booth-ideas",
+      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/blog/winter-wedding-outdoor-photo-ideas",
+      "destination": "/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/winter-wedding-outdoor-photo-ideas",
+      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
+      "permanent": true
+    },
+    {
       "source": "/how-to-plan-a-wedding-timeline.html",
       "destination": "/blog/how-to-plan-a-wedding-timeline",
       "permanent": true
