@@ -19,7 +19,7 @@ const blogSchema = z.object({
     dateModified: z.string().optional(),
     category: z.string(),
     readTime: z.string(),
-    author: z.string().default('Wedding Planning Checklists Editorial Team'),
+    author: z.string().default('Emily Carter'),
     heroImage: z.string({ required_error: "Blog post heroImage is required." }).min(1, "heroImage path cannot be empty."),
     heroImageAlt: z.string().optional(),
     featured: z.boolean().default(false),
@@ -77,16 +77,4 @@ const blog = defineCollection({
   schema: blogSchema
 });
 
-const blogTranslations = defineCollection({
-  loader: glob({
-    pattern: '**/*.{md,mdx}',
-    base: './src/content/blog-translations',
-    generateId: ({ entry }) => entry.replace(/\.(md|mdx)$/i, '').replace(/[\\/]/g, '-')
-  }),
-  schema: blogSchema.extend({
-    lang: z.enum(['ur', 'hi', 'es', 'fr', 'de', 'ar']),
-    sourceSlug: z.string()
-  })
-});
-
-export const collections = { blog, blogTranslations };
+export const collections = { blog };

@@ -30,13 +30,18 @@
   ],
   "redirects": [
     {
-      "source": "/blog/christmas-wedding-first-look-photo-ideas",
-      "destination": "/blog/20-christmas-wedding-photo-poses",
+      "source": "/:lang(ar|es|fr|de|ur|hi)",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-first-look-photo-ideas",
-      "destination": "/:lang/blog/20-christmas-wedding-photo-poses",
+      "source": "/:lang(ar|es|fr|de|ur|hi)/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/blog/christmas-wedding-first-look-photo-ideas",
+      "destination": "/blog/20-christmas-wedding-photo-poses",
       "permanent": true
     },
     {
@@ -45,18 +50,8 @@
       "permanent": true
     },
     {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/candid-christmas-wedding-photo-moments",
-      "destination": "/:lang/blog/20-christmas-wedding-photo-poses",
-      "permanent": true
-    },
-    {
       "source": "/blog/christmas-wedding-bridal-party-photo-ideas",
       "destination": "/blog/christmas-wedding-family-photo-list",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-bridal-party-photo-ideas",
-      "destination": "/:lang/blog/christmas-wedding-family-photo-list",
       "permanent": true
     },
     {
@@ -65,18 +60,8 @@
       "permanent": true
     },
     {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-detail-photo-shot-list",
-      "destination": "/:lang/blog/christmas-wedding-family-photo-list",
-      "permanent": true
-    },
-    {
       "source": "/blog/christmas-wedding-tree-photo-ideas",
       "destination": "/blog/christmas-wedding-decor-photo-ideas",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-tree-photo-ideas",
-      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
       "permanent": true
     },
     {
@@ -85,28 +70,13 @@
       "permanent": true
     },
     {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-fairy-light-photo-ideas",
-      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
-      "permanent": true
-    },
-    {
       "source": "/blog/christmas-wedding-photo-booth-ideas",
       "destination": "/blog/christmas-wedding-decor-photo-ideas",
       "permanent": true
     },
     {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/christmas-wedding-photo-booth-ideas",
-      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
-      "permanent": true
-    },
-    {
       "source": "/blog/winter-wedding-outdoor-photo-ideas",
       "destination": "/blog/christmas-wedding-decor-photo-ideas",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ar|es|fr|de|ur|hi)/blog/winter-wedding-outdoor-photo-ideas",
-      "destination": "/:lang/blog/christmas-wedding-decor-photo-ideas",
       "permanent": true
     },
     {
@@ -472,26 +442,6 @@
     {
       "source": "/tools/planning-dashboard",
       "destination": "/tools/wedding-planning-dashboard",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/checklist-generator",
-      "destination": "/:lang/tools/wedding-checklist-generator",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/planning-timeline",
-      "destination": "/:lang/tools/wedding-planning-timeline",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/planning-calendar",
-      "destination": "/:lang/tools/wedding-planning-calendar",
-      "permanent": true
-    },
-    {
-      "source": "/:lang(ur|hi|es|fr|de|ar)/tools/planning-dashboard",
-      "destination": "/:lang/tools/wedding-planning-dashboard",
       "permanent": true
     },
     {

@@ -1,9 +1,7 @@
 ---
 import '../styles/global.css';
 import { getSEOMetadata } from '../lib/seo';
-import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, type SupportedLanguage } from '../i18n/config';
-import { getLangFromPath, getHreflangLinks, stripLangPrefix, SITE_URL } from '../i18n/utils';
-import { translatedLanguages } from '../i18n/translated';
+import { SITE_URL } from '../i18n/utils';
 import ConsentDefaults from '../components/layout/ConsentDefaults.astro';
 import CookieConsent from '../components/layout/CookieConsent.astro';
 
@@ -19,52 +17,20 @@ export interface Props {
   modifiedDate?: string;
   titleIsFinal?: boolean;
   schemaScript?: string;
-  lang?: string;
   noindex?: boolean;
 }
 
-const { title, description, ogTitle, ogDescription, canonical, image, type = 'website', publishDate, modifiedDate, titleIsFinal, schemaScript, lang, noindex = false } = Astro.props;
+const { title, description, ogTitle, ogDescription, canonical, image, type = 'website', publishDate, modifiedDate, titleIsFinal, schemaScript, noindex = false } = Astro.props;
 
-// Determine current language: explicit prop, or from URL path
-const currentLang = (lang && lang in SUPPORTED_LANGUAGES) 
-  ? (lang as SupportedLanguage) 
-  : getLangFromPath(Astro.url.pathname);
-
-const langConfig = SUPPORTED_LANGUAGES[currentLang] || SUPPORTED_LANGUAGES[DEFAULT_LANGUAGE];
-const direction = langConfig.dir;
-
-// Generate canonical URL for current language
-const currentPath = Astro.url.pathname;
-const cleanPath = stripLangPrefix(currentPath);
-const defaultCanonical = currentLang === DEFAULT_LANGUAGE 
-  ? (cleanPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${cleanPath}`)
-  : (cleanPath === '/' ? `${SITE_URL}/${currentLang}` : `${SITE_URL}/${currentLang}${cleanPath}`);
-
-// Ensure canonical URL is always normalized and matches the current language
-let finalCanonical = canonical || defaultCanonical;
-if (currentLang !== DEFAULT_LANGUAGE && finalCanonical.startsWith(SITE_URL)) {
-  const pathWithoutSite = finalCanonical.slice(SITE_URL.length);
-  const cleanCanonicalPath = stripLangPrefix(pathWithoutSite);
-  finalCanonical = cleanCanonicalPath === '/' 
-    ? `${SITE_URL}/${currentLang}` 
-    : `${SITE_URL}/${currentLang}${cleanCanonicalPath}`;
-}
+const currentPath = Astro.url.pathname.replace(/\/+$/, '');
+const finalCanonical = canonical || `${SITE_URL}${currentPath || '/'}`;
 
 const seo = getSEOMetadata({ title, description, canonical: finalCanonical, image, type, titleIsFinal });
 
-// Localized pages that still show English text stay out of search
-const languages = translatedLanguages(cleanPath);
-const hideFromSearch = noindex || (currentLang !== DEFAULT_LANGUAGE && !languages.includes(currentLang));
-
-// Generate reciprocal hreflang links only between indexable pages
-const shouldRenderHreflang = !hideFromSearch && cleanPath !== '/404' && languages.length > 0;
-const hreflangLinks = shouldRenderHreflang
-  ? getHreflangLinks(currentPath).filter((item) => ['en', 'x-default', ...languages].includes(item.lang))
-  : [];
 ---
 
 <!doctype html>
-<html lang={currentLang} dir={direction} class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <ConsentDefaults />
@@ -95,14 +61,9 @@ const hreflangLinks = shouldRenderHreflang
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
-    {hideFromSearch && <meta name="robots" content="noindex, follow" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={seo.canonicalUrl} />
     <link rel="icon" type="image/png" href="/favicon.png" />
-
-    <!-- Reciprocal SEO Hreflang Tags -->
-    {hreflangLinks.map((item) => (
-      <link rel="alternate" hreflang={item.lang} href={item.url} />
-    ))}
 
     <!-- Performance & Font Optimizations for Ultra Fast LCP -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -111,12 +72,12 @@ const hreflangLinks = shouldRenderHreflang
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link 
       rel="stylesheet" 
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600..900;1,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" 
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600..900;1,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" 
       media="print"
       onload="this.media='all'"
     />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600..900;1,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600..900;1,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
     </noscript>
 
     <!-- Open Graph / Facebook -->
@@ -125,7 +86,7 @@ const hreflangLinks = shouldRenderHreflang
     <meta property="og:title" content={ogTitle || seo.title} />
     <meta property="og:description" content={ogDescription || seo.description} />
     <meta property="og:image" content={seo.ogImage} />
-    <meta property="og:locale" content={langConfig.locale.replace('-', '_')} />
+    <meta property="og:locale" content="en_US" />
     {publishDate && <meta property="article:published_time" content={publishDate} />}
     {modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
     {modifiedDate && <meta name="last-modified" content={modifiedDate} />}

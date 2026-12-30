@@ -1,42 +1,23 @@
 ---
-import LanguageSelector from './LanguageSelector.astro';
-import LanguagePromptBanner from './LanguagePromptBanner.astro';
-import { useTranslations, localizeUrl, getLangFromPath } from '../../i18n/utils';
-import { DEFAULT_LANGUAGE, type SupportedLanguage } from '../../i18n/config';
-
 export interface Props {
   lang?: string;
 }
 
-const { lang } = Astro.props;
-const currentLang = (lang || getLangFromPath(Astro.url.pathname)) as SupportedLanguage;
-const { t, common } = useTranslations(currentLang);
-
-const isEn = currentLang === DEFAULT_LANGUAGE;
-const links = isEn
-  ? [
-      { label: 'Home', href: '/' },
-      { label: 'Wedding Checklists', href: '/checklists' },
-      { label: 'Planning Tools', href: '/tools' },
-      { label: 'Wedding Guides', href: '/blog' },
-      { label: 'Templates', href: '/#templates' },
-      { label: 'About Us', href: '/about-us' }
-    ]
-  : [
-      { label: common.nav.home, href: localizeUrl('/', currentLang) },
-      { label: common.nav.blog, href: localizeUrl('/blog', currentLang) },
-      { label: common.nav.budgetCalculator, href: localizeUrl('/tools/budget-calculator', currentLang) },
-      { label: common.nav.guestList, href: localizeUrl('/tools/guest-list-manager', currentLang) },
-      { label: common.nav.aboutUs, href: localizeUrl('/about-us', currentLang) },
-      { label: common.nav.contact, href: localizeUrl('/contact', currentLang) }
-    ];
-const ctaHref = isEn ? '/#checklist-tool' : localizeUrl('/blog/the-ultimate-wedding-planning-checklists-guide-for-a-stress-free-wedding', currentLang);
-const ctaLabel = isEn ? 'Get Your Free Checklist' : common.nav.getChecklists;
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Wedding Checklists', href: '/checklists' },
+  { label: 'Planning Tools', href: '/tools' },
+  { label: 'Wedding Guides', href: '/blog' },
+  { label: 'Templates', href: '/#templates' },
+  { label: 'About Us', href: '/about-us' }
+];
+const ctaHref = '/#checklist-tool';
+const ctaLabel = 'Get Your Free Checklist';
 ---
 
 <header class="sticky top-0 z-50 border-b border-[#EAE5DF] bg-white">
   <div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-    <a href={localizeUrl('/', currentLang)} class="flex shrink-0 items-center gap-2.5">
+    <a href="/" class="flex shrink-0 items-center gap-2.5">
       <img src="/images/home/logo-80.webp" alt="" width="40" height="40" class="h-10 w-10 rounded-lg" />
       <span class="site-brand text-[15px] font-semibold leading-tight text-[#292522] sm:text-base">Wedding Planning<br />Checklists</span>
     </a>
@@ -46,7 +27,6 @@ const ctaLabel = isEn ? 'Get Your Free Checklist' : common.nav.getChecklists;
     </nav>
 
     <div class="flex items-center gap-2">
-      <div class="hidden md:block"><LanguageSelector currentLang={currentLang} /></div>
       <div class="hidden lg:block"><a href={ctaHref} class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#8A5F4B] px-4 text-[13px] font-semibold text-white hover:bg-[#292522]">{ctaLabel}</a></div>
       <button id="hp-nav-toggle" type="button" aria-expanded="false" aria-controls="hp-nav" aria-label="Open menu" class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#EAE5DF] text-[#292522] xl:hidden">
         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -60,12 +40,9 @@ const ctaLabel = isEn ? 'Get Your Free Checklist' : common.nav.getChecklists;
         <li><a href={l.href} class="block border-b border-[#EAE5DF] py-3 text-base font-medium text-[#292522]">{l.label}</a></li>
       ))}
     </ul>
-    <div class="mt-4 md:hidden"><LanguageSelector currentLang={currentLang} isMobile={true} /></div>
     <a href={ctaHref} class="mt-4 flex min-h-12 w-full items-center justify-center rounded-lg bg-[#8A5F4B] px-6 text-[15px] font-semibold text-white hover:bg-[#292522]">{ctaLabel}</a>
   </nav>
 </header>
-
-<LanguagePromptBanner />
 
 <script is:inline>
   (function () {

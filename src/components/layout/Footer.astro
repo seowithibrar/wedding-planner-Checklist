@@ -1,5 +1,5 @@
 ---
-import { useTranslations, localizeUrl, getLangFromPath } from '../../i18n/utils';
+import { useTranslations, localizeUrl } from '../../i18n/utils';
 import { DEFAULT_LANGUAGE, type SupportedLanguage } from '../../i18n/config';
 
 export interface Props {
@@ -7,7 +7,7 @@ export interface Props {
 }
 
 const { lang } = Astro.props;
-const currentLang = (lang || getLangFromPath(Astro.url.pathname)) as SupportedLanguage;
+const currentLang = (lang || DEFAULT_LANGUAGE) as SupportedLanguage;
 const { common } = useTranslations(currentLang);
 const footer = common.footer;
 ---
