@@ -12,7 +12,7 @@ const title = 'Free Wedding Planning Checklists & Tools | Plan Your Wedding';
 const description = 'Plan your wedding with free wedding planning checklists, budget calculators, timeline generators, guest list tools and practical planning guides.';
 const publishDate = '2024-01-01T00:00:00Z';
 const modifiedDate = '2026-12-30T00:00:00Z';
-const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap';
+const fonts = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap';
 
 const generator = '/tools/wedding-checklist-generator';
 const allGuide = '/blog/the-ultimate-wedding-planning-checklists-guide-for-a-stress-free-wedding';
@@ -207,6 +207,18 @@ const schema = JSON.stringify({
 // Section links under the hero
 const jump = [['Checklists', '#checklists'], ['Planning tools', '#tools'], ['Budget', '#budget'], ['Timeline', '#timeline'], ['Guides', '#guides'], ['FAQs', '#faqs']];
 const inline = 'hm-inline';
+
+// Line icons for the tool tiles, in the same order as `tools`
+const toolIcons = [
+  'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+  'M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2',
+  'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
+  'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
+  'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 11a3 3 0 100-6M22 20a6 6 0 00-5-6',
+  'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+  'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z',
+  'M6 3v18M6 6h11l-2 3 2 3H6'
+];
 ---
 
 <BaseLayout title={title} titleIsFinal={true} description={description} canonical={`${SITE}/`} image="/wedding-planning-checklist-hero.jpg" publishDate={publishDate} modifiedDate={modifiedDate} schemaScript={schema} lang="en">
@@ -220,16 +232,29 @@ const inline = 'hm-inline';
     <Header lang="en" />
 
     <main id="main">
-      <!-- Hero: the wedding date picks the right checklist -->
+      <!-- Hero: a save-the-date card that picks the right checklist -->
       <section class="hm-hero">
         <div class="hp-wrap hm-hero-grid">
-          <div>
+          <div class="hm-hero-copy">
             <h1>Your Complete Wedding Planning Checklist and Planning Resources</h1>
-            <p class="hp-lead mt-5">Planning a wedding involves many decisions, deadlines, people, and expenses. From choosing a venue and setting a budget to managing invitations and preparing for the wedding day, every stage requires attention.</p>
+            <p class="hm-hero-lead">Planning a wedding involves many decisions, deadlines, people, and expenses. From choosing a venue and setting a budget to managing invitations and preparing for the wedding day, every stage requires attention.</p>
+            <p class="hm-hero-lead">Start planning with a clear list of tasks and a timeline that works for your wedding.</p>
+            <div class="hm-actions">
+              <a href="/checklists" class="hp-btn hm-btn-cream">Explore Wedding Checklists</a>
+              <a href="/tools" class="hp-btn hm-btn-ghost">Explore Wedding Planning Tools</a>
+            </div>
+            <ul class="hm-ticks">
+              {['Free Planning Resources', 'Easy-to-Follow Timelines', 'Print-Friendly Checklists'].map(t => <li><span aria-hidden="true">✓</span> {t}</li>)}
+            </ul>
+          </div>
 
-            <form id="date-finder" class="hm-finder" novalidate>
-              <label for="finder-date" class="hp-serif text-xl">When is your wedding?</label>
-              <p class="hp-muted">Start planning with a clear list of tasks and a timeline that works for your wedding.</p>
+          <div class="hm-suite">
+            <img src="/images/home/hero-1200.webp" srcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" sizes="(min-width: 1024px) 520px, 100vw" width="1200" height="900" fetchpriority="high" alt="Flat lay of a wedding planning checklist, budget spreadsheet on a laptop, invitations and flowers" class="hm-hero-img" />
+            <form id="date-finder" class="hm-card" novalidate>
+              <span class="hm-seal" aria-hidden="true">W</span>
+              <p class="hm-script" aria-hidden="true">Save the date</p>
+              <label for="finder-date">When is your wedding?</label>
+              <p id="finder-big" class="hm-big" hidden></p>
               <div class="hm-finder-row">
                 <input id="finder-date" type="date" />
                 <button type="submit" class="hp-btn hp-btn-primary">Show my checklist</button>
@@ -239,20 +264,7 @@ const inline = 'hm-inline';
                 <p class="hm-result-links"><a id="finder-link" href="/checklists" class={inline}></a> <a href="#checklist-tool" class={inline}>Build a personalized task list</a></p>
               </div>
             </form>
-
-            <div class="hm-actions">
-              <a href="/checklists" class={inline}>Explore Wedding Checklists</a>
-              <a href="/tools" class={inline}>Explore Wedding Planning Tools</a>
-            </div>
           </div>
-          <figure class="m-0">
-            <img src="/images/home/hero-1200.webp" srcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" sizes="(min-width: 1024px) 520px, 100vw" width="1200" height="900" fetchpriority="high" alt="Flat lay of a wedding planning checklist, budget spreadsheet on a laptop, invitations and flowers" class="hm-hero-img" />
-            <figcaption>
-              <ul class="hm-ticks">
-                {['Free Planning Resources', 'Easy-to-Follow Timelines', 'Print-Friendly Checklists'].map(t => <li><span aria-hidden="true">✓</span> {t}</li>)}
-              </ul>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
@@ -332,7 +344,7 @@ const inline = 'hm-inline';
       </section>
 
       <!-- Live checklist tool (same component and saved data as the generator page) -->
-      <section id="checklist-tool" class="hp-anchor bg-[#F4E8E6]">
+      <section id="checklist-tool" class="hp-anchor hm-band hm-rose">
         <div class="hp-wrap hp-section">
           <div class="hp-head-row">
             <div class="hp-head">
@@ -373,7 +385,7 @@ const inline = 'hm-inline';
       </section>
 
       <!-- Tools -->
-      <section id="tools" class="hp-anchor bg-[#FAF8F5]">
+      <section id="tools" class="hp-anchor hm-band hm-sage">
         <div class="hp-wrap hp-section">
           <div class="hp-head-row">
             <div class="hp-head">
@@ -384,8 +396,9 @@ const inline = 'hm-inline';
             <a href="/tools" class="hp-btn hp-btn-secondary shrink-0">View All Planning Tools</a>
           </div>
           <ul class="hm-tools">
-            {tools.map(t => (
+            {tools.map((t, i) => (
               <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={toolIcons[i]} /></svg>
                 <h3>{t.title}</h3>
                 <p class="hp-muted">{t.text}</p>
                 <a href={t.href} class={inline}>{t.label}</a>
@@ -397,7 +410,7 @@ const inline = 'hm-inline';
 
       <!-- Budget -->
       <section id="budget" class="hp-anchor hp-wrap hp-section">
-        <div class="hm-budget">
+        <div class="hm-budget hm-dark">
           <img src="/images/home/budget-637.webp" width="637" height="796" loading="lazy" decoding="async" alt="Long reception tables set under string lights in a garden" />
           <div>
             <h3 class="text-3xl">Plan Your Celebration Within Your Budget</h3>
@@ -414,7 +427,7 @@ const inline = 'hm-inline';
       </section>
 
       <!-- Timeline -->
-      <section id="timeline" class="hp-anchor bg-[#FAF8F5]">
+      <section id="timeline" class="hp-anchor hm-band hm-rose">
         <div class="hp-wrap hp-section hm-split">
           <div>
             <h2>Plan Your Wedding with a Step-by-Step Timeline</h2>
@@ -485,7 +498,7 @@ const inline = 'hm-inline';
       </section>
 
       <!-- Popular resources -->
-      <section id="templates" class="hp-anchor bg-[#FAF8F5]">
+      <section id="templates" class="hp-anchor hm-band hm-sage">
         <div class="hp-wrap hp-section">
           <div class="hp-head">
             <h2>Popular Wedding Planning Checklists and Tools</h2>
@@ -520,7 +533,7 @@ const inline = 'hm-inline';
       </section>
 
       <!-- FAQ -->
-      <section id="faqs" class="hp-anchor bg-[#FAF8F5]">
+      <section id="faqs" class="hp-anchor hm-band hm-rose">
         <div class="hp-section mx-auto max-w-3xl px-4 sm:px-6">
           <h2 class="mb-8 text-center">Wedding Planning Checklist FAQs</h2>
           <div class="hm-lines">
@@ -574,6 +587,7 @@ const inline = 'hm-inline';
       var out = document.getElementById('finder-result');
       var text = document.getElementById('finder-text');
       var link = document.getElementById('finder-link');
+      var big = document.getElementById('finder-big');
       var now = new Date();
       var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       input.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -585,14 +599,17 @@ const inline = 'hm-inline';
         if (!date || date < today) {
           text.textContent = date ? 'That date has passed. Choose a date from today onward.' : 'Choose your wedding date to see which checklist fits.';
           link.parentNode.hidden = true;
+          big.hidden = true;
           return;
         }
         var days = Math.round((date - today) / 86400000);
         var months = days / 30.44;
-        var pick = months >= 15 ? [18, 'Month'] : months >= 9 ? [12, 'Month'] : months >= 4.5 ? [6, 'Month'] : months >= 1.5 ? [3, 'Month'] : null;
+        var pick = months >= 13 ? [18, 'Month'] : months > 6.5 ? [12, 'Month'] : months > 3.5 ? [6, 'Month'] : months >= 1.5 ? [3, 'Month'] : null;
         var left = days === 0 ? 'Your wedding is today.' : days < 60 ? days + (days === 1 ? ' day' : ' days') + ' to go.' : 'About ' + Math.round(months) + ' months to go.';
         text.textContent = left + ' Start here:';
         link.parentNode.hidden = false;
+        big.hidden = false;
+        big.textContent = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
         link.href = pick ? '/checklists/' + pick[0] + '-month-wedding-planning-checklist' : '#last-minute';
         link.textContent = pick ? pick[0] + '-Month Wedding Planning Checklist' : 'Last-Minute Wedding Checklist';
         if (save) {
@@ -625,9 +642,7 @@ const inline = 'hm-inline';
   .hm-hero { background: #FAF8F5; }
   .hm-hero-grid { display: grid; gap: 2rem; padding-block: 2rem 2.5rem; align-items: center; }
   .hm h1 { font-size: 2rem; line-height: 1.12; }
-  .hm-finder { margin-top: 1.75rem; display: grid; gap: .5rem; background: #fff; border: 1px solid #E3D3CB; border-radius: 16px; padding: 1.25rem; }
   .hm-finder-row { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .hm-finder input { flex: 1 1 11rem; min-width: 0; min-height: 3rem; border: 1px solid #B58A75; border-radius: 8px; padding-inline: .875rem; font-size: 1rem; background: #fff; }
   .hm-finder-row .hp-btn { flex: 1 0 auto; }
   .hm-result { border-top: 1px solid #EAE5DF; margin-top: .5rem; padding-top: .75rem; }
   .hm-result-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .25rem; }
@@ -694,24 +709,108 @@ const inline = 'hm-inline';
   .hm .hm-btn-ghost:hover { background: #FAF8F5; color: #292522; }
   .hm .hm-end a:focus-visible { outline-color: #FAF8F5; }
 
+  /* Look: a wedding stationery suite */
+  .hm { --wine: #4A1E2C; --rose: #A9636C; --blush: #F4E1DD; --ivory: #FBF6F0; --gold: #B89158; --sage: #E4E7DC; background: var(--ivory); color: var(--wine); }
+  .hm h1, .hm h2, .hm h3, .hm h4, .hm .hp-serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; letter-spacing: -.005em; }
+  .hm main h2 { font-size: 2.25rem; line-height: 1.08; }
+  .hm main h3 { font-size: 1.375rem; line-height: 1.2; }
+  .hm main h4 { font-size: 1.3rem; line-height: 1.2; }
+  .hm main .hm-sub, .hm .hm-budget h3 { font-size: 1.875rem; }
+  .hm main .hm-steps h3, .hm main .hm-line h3, .hm .group h3 { font-size: 1.375rem; }
+  .hm .hp-lead, .hm .hp-muted { color: #6E565B; }
+  .hm .hp-btn { border-radius: 99px; }
+  .hm .hp-btn-primary { background: var(--wine); }
+  .hm .hp-btn-primary:hover { background: #2F111B; }
+  .hm .hp-btn-secondary { background: transparent; border-color: var(--rose); color: var(--wine); }
+  .hm .hp-btn-secondary:hover { background: var(--blush); }
+  .hm .hp-link, .hm .hm-inline { color: #8E4450; }
+
+  .hm .hm-hero { background: var(--wine); color: var(--ivory); overflow: hidden; }
+  .hm h1 { font-size: 2.5rem; line-height: 1.02; }
+  .hm-hero-lead { margin-top: 1.25rem; max-width: 34rem; line-height: 1.7; color: #EBD6D5; }
+  .hm .hm-btn-cream { background: var(--blush); color: var(--wine); }
+  .hm .hm-btn-cream:hover { background: #fff; }
+  .hm .hm-hero a:focus-visible { outline-color: var(--ivory); }
+  .hm .hm-ticks { justify-content: flex-start; color: #EBD6D5; }
+  .hm .hm-ticks span { color: #D9B77E; }
+  .hm-suite { display: flex; flex-direction: column; align-items: center; }
+  .hm .hm-hero-img { width: min(100%, 26rem); aspect-ratio: 4 / 5; border-radius: 999px 999px 0 0; outline: 1px solid var(--gold); outline-offset: 10px; margin-top: 10px; }
+  .hm-card { position: relative; width: min(94%, 24rem); margin-top: -4rem; padding: 2.25rem 1.5rem 1.5rem; background: #FFFDF9; color: var(--wine); text-align: center; display: grid; gap: .625rem; box-shadow: 0 24px 50px rgb(30 6 14 / .35); }
+  .hm-card::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--gold); pointer-events: none; }
+  .hm-card > * { position: relative; min-width: 0; }
+  .hm-card > .hm-seal { position: absolute; top: -1.6rem; left: calc(50% - 1.6rem); width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #C9848C, #8E4450 70%); color: #FBEDEA; font-family: 'Pinyon Script', cursive; font-size: 1.75rem; box-shadow: 0 0 0 4px rgb(142 68 80 / .35), 0 4px 10px rgb(30 6 14 / .3); }
+  .hm-script { font-family: 'Pinyon Script', cursive; font-size: 2.75rem; line-height: 1; color: #8E4450; }
+  .hm-card label { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.375rem; font-weight: 700; }
+  .hm-big { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 2rem; line-height: 1.1; border-block: 1px solid var(--gold); padding-block: .5rem; }
+  .hm-card .hm-finder-row { flex-direction: column; }
+  .hm-card input { flex: none; width: 100%; min-width: 0; min-height: 3rem; padding-inline: 1rem; font-size: 1rem; text-align: center; background: #fff; border: 1px solid #C79C92; border-radius: 99px; }
+  .hm header [class~="bg-[#8A5F4B]"] { background-color: var(--wine); }
+  .hm-card .hm-result-links { justify-content: center; }
+
+  .hm .hm-jump { border: 0; background: var(--blush); }
+
+  /* Arched photos */
+  .hm .hm-months img { border-radius: 999px 999px 10px 10px; }
+
+  /* Scalloped edge, like die-cut card stock */
+  .hm .hm-band { position: relative; margin-block: 14px; }
+  .hm .hm-band::before, .hm .hm-band::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; background: radial-gradient(circle 14px at 14px var(--edge), var(--band) 98%, transparent) repeat-x; background-size: 28px 14px; }
+  .hm .hm-band::before { top: -14px; --edge: 14px; }
+  .hm .hm-band::after { bottom: -14px; --edge: 0; }
+  .hm .hm-rose { --band: var(--blush); background-color: var(--band); }
+  .hm .hm-sage { --band: var(--sage); background-color: var(--band); }
+
+  .hm .hm-panel { background: #FFFDF9; border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 5px; border-radius: 4px; }
+  .hm .hm-num { background: var(--wine); color: var(--ivory); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; }
+  .hm .hm-plus { color: var(--rose); }
+
+  .hm .hm-tools { border: 0; gap: 1rem; }
+  .hm .hm-tools li { display: flex; flex-direction: column; align-items: center; text-align: center; border: 0; background: #FFFDF9; border-radius: 999px 999px 12px 12px; padding: 2.5rem 1.25rem 1.5rem; }
+  .hm-tools svg { width: 2.5rem; height: 2.5rem; margin-bottom: .875rem; color: #8E4450; }
+  .hm .hm-tools a { margin-top: auto; }
+
+  .hm .hm-dark { background: var(--wine); color: var(--ivory); border-radius: 24px; padding: 1.5rem; }
+  .hm .hm-dark .hp-lead { color: #EBD6D5; }
+  .hm .hm-dark .hm-amounts a { border-color: var(--gold); border-radius: 999px 999px 8px 8px; padding-block: 1.75rem 1rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.875rem; }
+  .hm .hm-dark .hm-amounts a:hover { background: var(--blush); color: var(--wine); }
+  .hm .hm-dark .hp-btn-primary { background: var(--blush); color: var(--wine); }
+  .hm .hm-dark a:focus-visible { outline-color: var(--ivory); }
+
+  .hm .hm-line { border-color: var(--rose); }
+  .hm .hm-line > li::before { border-radius: 0; transform: rotate(45deg); background: var(--ivory); border-color: #8E4450; }
+  .hm .hm-line > li:has(details[open])::before { background: #8E4450; }
+  .hm .hm-guides > div { border: 1px solid #E5CFC6; background: #FFFDF9; border-radius: 4px; padding: 1.5rem; }
+  .hm .hm-posts img { border-radius: 4px; }
+
+  .hm .hm-end { background: var(--wine); color: var(--ivory); text-align: center; position: relative; }
+  .hm .hm-end::before { content: ''; display: block; height: 4rem; background: var(--ivory); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .hm .hm-end .max-w-2xl { margin-inline: auto; }
+  .hm .hm-end .hm-actions, .hm .hm-end .flex { justify-content: center; }
+  .hm .hm-end .hp-btn-secondary { background: var(--blush); border-color: var(--blush); }
+
   @media (min-width: 640px) {
-    .hm h1 { font-size: 2.75rem; }
+    .hm h1 { font-size: 3.5rem; }
+    .hm main h2 { font-size: 2.875rem; }
     .hm-months { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-    .hm-tools { grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; }
+    .hm-tools { grid-template-columns: repeat(2, 1fr); }
     .hm-amounts { grid-template-columns: repeat(4, 1fr); }
     .hm-guides { grid-template-columns: repeat(2, 1fr); }
     .hm-posts { grid-auto-columns: calc(50% - .5rem); }
     .hm-popular { grid-template-columns: repeat(2, 1fr); }
   }
   @media (min-width: 1024px) {
-    .hm h1 { font-size: 3.125rem; }
+    .hm h1 { font-size: 4rem; }
+    .hm .hm-dark { padding: 3.5rem; }
     .hm-hero-grid { grid-template-columns: 7fr 6fr; gap: 3.5rem; padding-block: 3rem; }
-    .hm-hero-img { aspect-ratio: 5 / 6; max-height: 36rem; }
+    .hm-suite { display: block; position: relative; padding-bottom: 3rem; }
+    .hm .hm-hero-img { margin-left: auto; margin-right: 10px; width: 24rem; aspect-ratio: 4 / 6; }
+    .hm-card { position: absolute; left: -1rem; bottom: 0; width: 22rem; }
     .hm-jump ul { justify-content: center; }
     .hm-months { grid-template-columns: repeat(4, 1fr); }
     .hm-months a { grid-template-columns: 1fr; gap: .75rem; }
     .hm-months img { aspect-ratio: 4 / 5; }
     .hm-split { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+    .hm-tools { grid-template-columns: repeat(4, 1fr) !important; }
     .hm-budget { grid-template-columns: 4fr 7fr; gap: 4rem; }
     .hm-budget img { display: block; }
     .hm-guides { grid-template-columns: repeat(3, 1fr); }
