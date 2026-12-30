@@ -1,5 +1,28 @@
+# Search engines and US AI crawlers are allowed.
 User-agent: *
-Disallow:
 Allow: /
+
+# Chinese crawlers
+User-agent: DeepSeekBot
+User-agent: Bytespider
+User-agent: TikTokSpider
+User-agent: Baiduspider
+User-agent: PetalBot
+User-agent: Sogou web spider
+User-agent: Sogou inst spider
+User-agent: 360Spider
+User-agent: HaosouSpider
+User-agent: YisouSpider
+User-agent: ChatGLM-Spider
+User-agent: Kimi-User
+User-agent: MoonshotBot
+User-agent: QwenBot
+Disallow: /
+
+# Other non-US AI crawlers
+User-agent: MistralAI-User
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+Disallow: /
 
 Sitemap: https://www.weddingplanningchecklists.org/sitemap.xml
