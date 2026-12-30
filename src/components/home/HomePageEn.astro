@@ -11,7 +11,7 @@ const SITE = 'https://www.weddingplanningchecklists.org';
 const title = 'Free Wedding Planning Checklists & Tools | Plan Your Wedding';
 const description = 'Plan your wedding with free wedding planning checklists, budget calculators, timeline generators, guest list tools and practical planning guides.';
 const publishDate = '2024-01-01T00:00:00Z';
-const modifiedDate = '2026-12-26T00:00:00Z';
+const modifiedDate = '2026-12-30T00:00:00Z';
 const fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap';
 
 const generator = '/tools/wedding-checklist-generator';
@@ -204,197 +204,244 @@ const schema = JSON.stringify({
     { '@type': 'FAQPage', '@id': `${SITE}/#faq`, mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }
   ]
 });
+// Section links under the hero
+const jump = [['Checklists', '#checklists'], ['Planning tools', '#tools'], ['Budget', '#budget'], ['Timeline', '#timeline'], ['Guides', '#guides'], ['FAQs', '#faqs']];
+const inline = 'hm-inline';
 ---
 
 <BaseLayout title={title} titleIsFinal={true} description={description} canonical={`${SITE}/`} image="/wedding-planning-checklist-hero.jpg" publishDate={publishDate} modifiedDate={modifiedDate} schemaScript={schema} lang="en">
   <Fragment slot="head">
-    <link rel="preload" as="image" href="/images/home/hero-1200.webp" imagesrcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" imagesizes="(min-width: 1024px) 560px, 100vw" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/home/hero-1200.webp" imagesrcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" imagesizes="(min-width: 1024px) 520px, 100vw" fetchpriority="high" />
     <link rel="stylesheet" href={fonts} media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href={fonts} /></noscript>
   </Fragment>
 
-  <div class="hp bg-white text-[#292522]">
+  <div class="hp hm bg-white text-[#292522]">
     <Header lang="en" />
 
     <main id="main">
-      <!-- Hero -->
-      <section class="bg-[#FAF8F5]">
-        <div class="hp-wrap grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-20">
-          <div class="space-y-6">
-            <h1 class="text-[2rem] leading-[1.15] sm:text-5xl lg:text-[3.25rem]">Your Complete Wedding Planning Checklist and Planning Resources</h1>
-            <p class="hp-lead">Planning a wedding involves many decisions, deadlines, people, and expenses. From choosing a venue and setting a budget to managing invitations and preparing for the wedding day, every stage requires attention.</p>
-            <p class="font-semibold">Start planning with a clear list of tasks and a timeline that works for your wedding.</p>
-            <div class="flex flex-col gap-3 sm:flex-row">
-              <a href="/checklists" class="hp-btn hp-btn-primary">Explore Wedding Checklists</a>
-              <a href="/tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
+      <!-- Hero: the wedding date picks the right checklist -->
+      <section class="hm-hero">
+        <div class="hp-wrap hm-hero-grid">
+          <div>
+            <h1>Your Complete Wedding Planning Checklist and Planning Resources</h1>
+            <p class="hp-lead mt-5">Planning a wedding involves many decisions, deadlines, people, and expenses. From choosing a venue and setting a budget to managing invitations and preparing for the wedding day, every stage requires attention.</p>
+
+            <form id="date-finder" class="hm-finder" novalidate>
+              <label for="finder-date" class="hp-serif text-xl">When is your wedding?</label>
+              <p class="hp-muted">Start planning with a clear list of tasks and a timeline that works for your wedding.</p>
+              <div class="hm-finder-row">
+                <input id="finder-date" type="date" />
+                <button type="submit" class="hp-btn hp-btn-primary">Show my checklist</button>
+              </div>
+              <div id="finder-result" class="hm-result" aria-live="polite" hidden>
+                <p id="finder-text"></p>
+                <p class="hm-result-links"><a id="finder-link" href="/checklists" class={inline}></a> <a href="#checklist-tool" class={inline}>Build a personalized task list</a></p>
+              </div>
+            </form>
+
+            <div class="hm-actions">
+              <a href="/checklists" class={inline}>Explore Wedding Checklists</a>
+              <a href="/tools" class={inline}>Explore Wedding Planning Tools</a>
             </div>
-            <ul class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[#EAE5DF] pt-5 text-sm font-medium">
-              {['Free Planning Resources', 'Easy-to-Follow Timelines', 'Print-Friendly Checklists'].map(t => <li><span aria-hidden="true" class="mr-1.5 text-[#8A5F4B]">✓</span>{t}</li>)}
-            </ul>
           </div>
-          <img src="/images/home/hero-1200.webp" srcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" sizes="(min-width: 1024px) 560px, 100vw" width="1200" height="900" fetchpriority="high" alt="Flat lay of a wedding planning checklist, budget spreadsheet on a laptop, invitations and flowers" class="aspect-[4/3] w-full rounded-xl object-cover shadow-md" />
+          <figure class="m-0">
+            <img src="/images/home/hero-1200.webp" srcset="/images/home/hero-640.webp 640w, /images/home/hero-1200.webp 1200w" sizes="(min-width: 1024px) 520px, 100vw" width="1200" height="900" fetchpriority="high" alt="Flat lay of a wedding planning checklist, budget spreadsheet on a laptop, invitations and flowers" class="hm-hero-img" />
+            <figcaption>
+              <ul class="hm-ticks">
+                {['Free Planning Resources', 'Easy-to-Follow Timelines', 'Print-Friendly Checklists'].map(t => <li><span aria-hidden="true">✓</span> {t}</li>)}
+              </ul>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- Live checklist tool (same component and saved data as the generator page) -->
-      <section id="checklist-tool" class="hp-anchor hp-wrap hp-section">
-        <div class="hp-head-row">
-          <div class="hp-head">
-            <h2>Create Your Free Wedding Checklist</h2>
-            <p class="hp-lead">Choose your wedding date and style to get a task list organized by timeline. Your progress is saved in this browser.</p>
-          </div>
-          <a href={generator} class="hp-btn hp-btn-primary shrink-0">Open Full Checklist Generator →</a>
-        </div>
-        <div class="hp-tool max-h-[48rem] overflow-y-auto rounded-xl border border-[#EAE5DF] bg-[#FAF8F5] p-3 sm:p-6 print:max-h-none print:overflow-visible" tabindex="0" role="region" aria-label="Wedding checklist generator">
-          <ChecklistGenerator client:visible />
-        </div>
-      </section>
-
-      <!-- Introduction -->
-      <section class="hp-wrap pt-12 lg:pt-16">
-        <div class="space-y-4 rounded-xl border border-[#EAE5DF] bg-[#FAF8F5] p-6 text-[1.125rem] leading-[1.8] text-[#292522] sm:p-10">
-          <p>A wedding planning checklist helps you organize these tasks in a clear order. Whether you are planning a large celebration, a small wedding, a destination event, or a traditional Pakistani or Indian wedding, the right checklist can help you keep track of what needs to be done.</p>
-          <p>At Wedding Planning Checklists, you can find wedding checklists, planning timelines, online tools, and practical guides to help organize your plans. Start with a checklist that matches your wedding date, explore tools for managing important details, and use our guides when you need help with a particular decision.</p>
-        </div>
-      </section>
-
-      <!-- How to start -->
-      <section class="hp-wrap hp-section">
-        <div class="hp-head-row">
-          <div class="hp-head">
-            <h2>How to Start Planning Your Wedding</h2>
-            <p class="hp-lead">Starting wedding planning can feel confusing when you have several decisions to make at once. Begin with the main details, then organize smaller tasks around your wedding date.</p>
-          </div>
-          <a href={allGuide} class="hp-btn hp-btn-primary shrink-0">Read the Full Planning Guide →</a>
-        </div>
-        <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {startSteps.map((step, i) => (
-            <li class={`hp-card gap-3 p-5 ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'} ${i === 4 ? 'md:col-span-2 lg:col-span-3' : ''}`}>
-              <h3 class="text-xl">{step.title}</h3>
-              {step.text.map(t => <p class="hp-muted">{t}</p>)}
-              {step.link && <p class="text-[15px] leading-relaxed">{parts(step.link).map(p => typeof p === 'string' ? p : <a href={p[1]} class="font-semibold text-[#8A5F4B] underline underline-offset-2">{p[0]}</a>)}</p>}
-              <a href={step.button[1]} class="hp-btn hp-btn-secondary mt-auto">{step.button[0]} →</a>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <nav class="hm-jump" aria-label="On this page">
+        <ul class="hp-wrap">
+          {jump.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </nav>
 
       <!-- Checklists -->
       <span id="categorized-checklists" class="hp-anchor block"></span>
-      <section id="checklists" class="hp-anchor bg-[#FAF8F5]">
-        <div class="hp-wrap hp-section">
-          <div class="hp-head-row">
-            <div class="hp-head">
-              <h2>Find the Right Wedding Planning Checklist for Your Needs</h2>
-              <p class="hp-lead">Every wedding has different requirements. Some couples need a complete year-long planning guide, while others need a short checklist for a wedding taking place within a few months.</p>
-              <p class="hp-lead">Explore wedding planning checklists by timeline, wedding type, and specific planning task.</p>
-            </div>
-            <a href="/checklists" class="hp-btn hp-btn-secondary shrink-0">View All Wedding Planning Checklists</a>
-          </div>
-
-          <h3 class="text-2xl sm:text-3xl">Wedding Planning Checklists by Timeline</h3>
-          <p class="hp-lead mt-3 mb-6">Choose a checklist according to the time remaining before your wedding:</p>
-          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {checklists.map(c => (
-              <article class="hp-card overflow-hidden">
-                <img src={`/images/home/${c.img}-640.webp`} width="640" height="480" loading="lazy" decoding="async" alt={c.alt} class="aspect-[4/3] w-full object-cover" />
-                <div class="flex flex-1 flex-col gap-3 p-5">
-                  <h4 class="text-xl">{c.title}</h4>
-                  <p class="hp-muted">{c.text}</p>
-                  <a href={c.href} class="hp-link mt-auto">View Checklist <span class="sr-only">: {c.title}</span> →</a>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div id="last-minute" class="hp-anchor mt-10 rounded-xl border border-[#EAE5DF] bg-white p-5 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <h3 class="text-2xl">Last-Minute Wedding Checklist</h3>
-              <p id="quick-counter" aria-live="polite" class="rounded-full bg-[#F4E8E6] px-3 py-1 text-sm font-medium">0 of 7 completed</p>
-            </div>
-            <ul class="mt-5 grid gap-3 md:grid-cols-2">
-              {quickTasks.map((t, i) => (
-                <li class="flex gap-3 rounded-lg border border-[#EAE5DF] p-4 text-[15px]">
-                  <input id={`quick-${i}`} type="checkbox" class="quick-task mt-1 h-5 w-5 shrink-0 accent-[#8A5F4B]" />
-                  <div>
-                    <label for={`quick-${i}`} class="cursor-pointer"><strong class="font-semibold">{t.title}.</strong> {t.text}</label>
-                    {t.link && <a href={t.link[1]} class="hp-link block">{t.link[0]} →</a>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div class="mt-14 grid items-center gap-8 lg:grid-cols-2">
-            <div class="space-y-4">
-              <h3 class="text-2xl sm:text-3xl">Wedding Checklists by Wedding Type</h3>
-              <p class="hp-lead">Different wedding styles require different preparations. Find a checklist that reflects the type of celebration you are organizing.</p>
-              <ul class="divide-y divide-[#EAE5DF] border-y border-[#EAE5DF]">
-                {typeChecklists.map(([label, href, text]) => <li class="py-2"><a href={href} class="hp-link">{label} →</a><p class="hp-muted">{text}</p></li>)}
-              </ul>
-            </div>
-            <img src="/images/home/cultural-1000.webp" srcset="/images/home/cultural-640.webp 640w, /images/home/cultural-1000.webp 1000w" sizes="(min-width: 1024px) 560px, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Evening South Asian wedding venue with draped fabric, string lights and marigold flowers" class="aspect-[4/3] w-full rounded-xl object-cover" />
-          </div>
-
-          <div class="mt-14">
-            <h3 class="text-2xl sm:text-3xl">Wedding Checklists for Specific Tasks</h3>
-            <p class="hp-lead mt-3">Use a task-based checklist when you need help with one part of wedding preparation.</p>
-            <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {taskChecklists.map(([label, href, text]) => (
-                <li class="hp-card gap-3 p-5">
-                  <h4 class="text-xl">{label}</h4>
-                  <p class="hp-muted">{text}</p>
-                  <a href={href} class="hp-btn hp-btn-secondary mt-auto"><span>View Checklist <span class="sr-only">: {label}</span> →</span></a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div class="mt-14 rounded-xl border border-[#EAE5DF] bg-white p-5 sm:p-8">
-            <h3 class="text-2xl">Printable Wedding Planning Checklist</h3>
-            <p class="hp-muted mt-3">Prefer a checklist that you can print and use on paper? Use the <a href="/checklists/printable-wedding-planning-checklist" class="font-semibold text-[#8A5F4B] underline underline-offset-2">Printable Wedding Planning Checklist</a> to keep wedding tasks together and track completed items.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tools -->
-      <section id="tools" class="hp-anchor hp-wrap hp-section">
+      <section id="checklists" class="hp-anchor hp-wrap hp-section">
         <div class="hp-head-row">
-        <div class="hp-head">
-          <h2>Free Online Wedding Planning Tools</h2>
-          <p class="hp-lead">Wedding planning involves more than keeping a to-do list. You may need to calculate expenses, manage guest information, track deadlines, and prepare a schedule for the wedding day.</p>
-          <p class="hp-lead">Our online wedding planning tools help you organize these details in one place.</p>
+          <div class="hp-head">
+            <h2>Find the Right Wedding Planning Checklist for Your Needs</h2>
+            <p class="hp-lead">Every wedding has different requirements. Some couples need a complete year-long planning guide, while others need a short checklist for a wedding taking place within a few months.</p>
+            <p class="hp-lead">Explore wedding planning checklists by timeline, wedding type, and specific planning task.</p>
+          </div>
+          <a href="/checklists" class="hp-btn hp-btn-secondary shrink-0">View All Wedding Planning Checklists</a>
         </div>
-          <a href="/tools" class="hp-btn hp-btn-secondary shrink-0">View All Planning Tools</a>
-        </div>
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {tools.map(t => (
-            <li class="hp-card gap-3 p-5">
-              <h3 class="text-xl">{t.title}</h3>
-              <p class="hp-muted">{t.text}</p>
-              <a href={t.href} class="hp-btn hp-btn-secondary mt-auto">{t.label} →</a>
+
+        <h3 class="hm-sub">Wedding Planning Checklists by Timeline</h3>
+        <p class="hp-muted mt-1 mb-5">Choose a checklist according to the time remaining before your wedding:</p>
+        <ul class="hm-months">
+          {checklists.map(c => (
+            <li>
+              <a href={c.href}>
+                <img src={`/images/home/${c.img}-640.webp`} width="640" height="480" loading="lazy" decoding="async" alt={c.alt} />
+                <span>
+                  <h4>{c.title}</h4>
+                  <p class="hp-muted">{c.text}</p>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
 
-        <div class="mt-14 grid items-center gap-8 rounded-xl bg-[#F4E8E6] p-6 sm:p-10 lg:grid-cols-[1fr_300px]">
-          <div class="space-y-4">
-            <h3 class="text-2xl sm:text-3xl">Plan Your Celebration Within Your Budget</h3>
-            <p>Your budget shapes the venue, the vendors and the reception. As you estimate expenses, consider venue and catering, photography and video, attire, flowers and decorations, music, stationery, transport, accommodation and personal extras.</p>
-            <p>Budget guides by total:</p>
-            <ul class="flex flex-wrap gap-3">
+        <div id="last-minute" class="hp-anchor hm-panel mt-10">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-2xl">Last-Minute Wedding Checklist</h3>
+            <p id="quick-counter" aria-live="polite" class="rounded-full bg-[#F4E8E6] px-3 py-1 text-sm font-medium">0 of 7 completed</p>
+          </div>
+          <ul class="hm-lines mt-4 md:grid md:grid-cols-2 md:gap-x-10">
+            {quickTasks.map((t, i) => (
+              <li class="flex gap-3 py-3 text-[15px]">
+                <input id={`quick-${i}`} type="checkbox" class="quick-task mt-0.5 h-5 w-5 shrink-0 accent-[#8A5F4B]" />
+                <div>
+                  <label for={`quick-${i}`} class="cursor-pointer"><strong class="font-semibold">{t.title}.</strong> {t.text}</label>
+                  {t.link && <a href={t.link[1]} class={`${inline} block mt-1`}>{t.link[0]}</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-14 grid gap-10 lg:grid-cols-[5fr_7fr]">
+          <div>
+            <h3 class="hm-sub">Wedding Checklists by Wedding Type</h3>
+            <p class="hp-muted mt-2 mb-4">Different wedding styles require different preparations. Find a checklist that reflects the type of celebration you are organizing.</p>
+            <img src="/images/home/cultural-1000.webp" srcset="/images/home/cultural-640.webp 640w, /images/home/cultural-1000.webp 1000w" sizes="(min-width: 1024px) 480px, 100vw" width="1000" height="750" loading="lazy" decoding="async" alt="Evening South Asian wedding venue with draped fabric, string lights and marigold flowers" class="aspect-[16/10] w-full rounded-xl object-cover" />
+            <ul class="hm-lines mt-3">
+              {typeChecklists.map(([label, href, text]) => <li class="py-3"><a href={href} class={inline}>{label}</a><p class="hp-muted">{text}</p></li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 class="hm-sub">Wedding Checklists for Specific Tasks</h3>
+            <p class="hp-muted mt-2 mb-4">Use a task-based checklist when you need help with one part of wedding preparation.</p>
+            <ul class="hm-lines">
+              {taskChecklists.map(([label, href, text]) => <li class="py-4"><h4 class="text-lg"><a href={href} class="hm-title-link">{label}</a></h4><p class="hp-muted mt-1">{text}</p></li>)}
+            </ul>
+            <div class="mt-6 rounded-xl bg-[#FAF8F5] p-5">
+              <h3 class="text-xl">Printable Wedding Planning Checklist</h3>
+              <p class="hp-muted mt-2">Prefer a checklist that you can print and use on paper? Use the <a href="/checklists/printable-wedding-planning-checklist" class={inline}>Printable Wedding Planning Checklist</a> to keep wedding tasks together and track completed items.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live checklist tool (same component and saved data as the generator page) -->
+      <section id="checklist-tool" class="hp-anchor bg-[#F4E8E6]">
+        <div class="hp-wrap hp-section">
+          <div class="hp-head-row">
+            <div class="hp-head">
+              <h2>Create Your Free Wedding Checklist</h2>
+              <p class="hp-lead">Choose your wedding date and style to get a task list organized by timeline. Your progress is saved in this browser.</p>
+            </div>
+            <a href={generator} class="hp-btn hp-btn-primary shrink-0">Open Full Checklist Generator</a>
+          </div>
+          <div class="hp-tool max-h-[48rem] overflow-y-auto rounded-xl bg-[#FAF8F5] p-3 sm:p-6 print:max-h-none print:overflow-visible" tabindex="0" role="region" aria-label="Wedding checklist generator">
+            <ChecklistGenerator client:visible />
+          </div>
+        </div>
+      </section>
+
+      <!-- How to start: a real sequence, so it is numbered -->
+      <section class="hp-wrap hp-section">
+        <div class="hm-split">
+          <div>
+            <h2>How to Start Planning Your Wedding</h2>
+            <p class="hp-lead mt-3">Starting wedding planning can feel confusing when you have several decisions to make at once. Begin with the main details, then organize smaller tasks around your wedding date.</p>
+            <a href={allGuide} class="hp-btn hp-btn-secondary mt-6">Read the Full Planning Guide</a>
+          </div>
+          <ol class="hm-steps">
+            {startSteps.map((step, i) => (
+              <li>
+                <details open={i === 0}>
+                  <summary><span class="hm-num">{i + 1}</span><h3>{step.title}</h3><span class="hm-plus" aria-hidden="true">+</span></summary>
+                  <div class="hm-step-body">
+                    {step.text.map(t => <p class="hp-muted">{t}</p>)}
+                    {step.link && <p class="text-[15px]">{parts(step.link).map(p => typeof p === 'string' ? p : <a href={p[1]} class={inline}>{p[0]}</a>)}</p>}
+                    <p><a href={step.button[1]} class="hp-btn hp-btn-secondary">{step.button[0]}</a></p>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section id="tools" class="hp-anchor bg-[#FAF8F5]">
+        <div class="hp-wrap hp-section">
+          <div class="hp-head-row">
+            <div class="hp-head">
+              <h2>Free Online Wedding Planning Tools</h2>
+              <p class="hp-lead">Wedding planning involves more than keeping a to-do list. You may need to calculate expenses, manage guest information, track deadlines, and prepare a schedule for the wedding day.</p>
+              <p class="hp-lead">Our online wedding planning tools help you organize these details in one place.</p>
+            </div>
+            <a href="/tools" class="hp-btn hp-btn-secondary shrink-0">View All Planning Tools</a>
+          </div>
+          <ul class="hm-tools">
+            {tools.map(t => (
+              <li>
+                <h3>{t.title}</h3>
+                <p class="hp-muted">{t.text}</p>
+                <a href={t.href} class={inline}>{t.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Budget -->
+      <section id="budget" class="hp-anchor hp-wrap hp-section">
+        <div class="hm-budget">
+          <img src="/images/home/budget-637.webp" width="637" height="796" loading="lazy" decoding="async" alt="Long reception tables set under string lights in a garden" />
+          <div>
+            <h3 class="text-3xl">Plan Your Celebration Within Your Budget</h3>
+            <p class="hp-lead mt-4">Your budget shapes the venue, the vendors and the reception. As you estimate expenses, consider venue and catering, photography and video, attire, flowers and decorations, music, stationery, transport, accommodation and personal extras.</p>
+            <p class="mt-6 font-semibold">Budget guides by total:</p>
+            <ul class="hm-amounts">
               {[['$10,000', '10k'], ['$20,000', '20k'], ['$30,000', '30k'], ['$50,000+', '50k']].map(([label, k]) => (
-                <li><a href={`/checklists/wedding-budget-calculator-${k}`} class="hp-btn hp-btn-secondary !min-h-11 !px-4">{label}<span class="sr-only"> wedding budget checklist</span></a></li>
+                <li><a href={`/checklists/wedding-budget-calculator-${k}`}>{label}<span class="sr-only"> wedding budget checklist</span></a></li>
               ))}
             </ul>
             <a href="/tools/budget-calculator" class="hp-btn hp-btn-primary">Try the Wedding Budget Calculator</a>
           </div>
-          <img src="/images/home/budget-637.webp" width="637" height="796" loading="lazy" decoding="async" alt="Long reception tables set under string lights in a garden" class="hidden aspect-[4/5] w-full rounded-xl object-cover lg:block" />
+        </div>
+      </section>
+
+      <!-- Timeline -->
+      <section id="timeline" class="hp-anchor bg-[#FAF8F5]">
+        <div class="hp-wrap hp-section hm-split">
+          <div>
+            <h2>Plan Your Wedding with a Step-by-Step Timeline</h2>
+            <p class="hp-lead mt-3">A wedding planning timeline helps you divide responsibilities according to the time remaining before the event. The exact schedule depends on your wedding date, location, budget, and the availability of vendors.</p>
+            <p class="hp-lead mt-3">Use these stages as a general starting point.</p>
+            <a href="/tools/timeline-generator" class="hp-btn hp-btn-primary mt-6">Create Your Wedding Planning Timeline</a>
+            <p class="hp-muted mt-6">Detailed guides:</p>
+            <ul>
+              <li><a href="/blog/18-month-wedding-planning-timeline" class="hp-link">18-Month Wedding Planning Timeline</a></li>
+              <li><a href="/blog/14-month-wedding-planning-timeline" class="hp-link">14-Month Wedding Planning Timeline</a></li>
+            </ul>
+          </div>
+          <ol class="hm-line">
+            {stages.map(([stage, tasks], i) => (
+              <li>
+                <details name="stage" open={i === 0}>
+                  <summary><h3>{stage}</h3><span class="hm-plus" aria-hidden="true">+</span></summary>
+                  <ul class="list-disc space-y-1.5 pb-4 pl-5">{tasks.map(t => <li class="hp-muted">{t}</li>)}</ul>
+                </details>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <!-- Guides -->
-      <section class="hp-wrap hp-section">
+      <section id="guides" class="hp-anchor hp-wrap hp-section">
         <div class="hp-head-row">
           <div class="hp-head">
             <h2>Wedding Planning Guides, Ideas, and Inspiration</h2>
@@ -403,115 +450,87 @@ const schema = JSON.stringify({
           </div>
           <a href="/blog" class="hp-btn hp-btn-secondary shrink-0">Explore All Wedding Planning Guides</a>
         </div>
-        <div class="mb-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="hm-guides">
           {guides.map(g => (
-            <div class="hp-card gap-3 p-5">
+            <div>
               <h3 class="text-xl">{g.title}</h3>
-              <p class="hp-muted">{g.text}</p>
+              <p class="hp-muted mt-2">{g.text}</p>
               {g.list && (
-                <div>
-                  <p class="text-[15px] font-semibold">Read our guides:</p>
-                  <ul>{g.list.map(([label, href]) => <li><a href={href} class="hp-link">{label} →</a></li>)}</ul>
-                </div>
+                <Fragment>
+                  <p class="mt-3 text-[15px] font-semibold">Read our guides:</p>
+                  <ul>{g.list.map(([label, href]) => <li><a href={href} class="hp-link">{label}</a></li>)}</ul>
+                </Fragment>
               )}
-              {g.links && <p class="text-[15px] leading-relaxed">{parts(g.links).map(p => typeof p === 'string' ? p : <a href={p[1]} class="font-semibold text-[#8A5F4B] underline underline-offset-2">{p[0]}</a>)}</p>}
+              {g.links && <p class="mt-3 text-[15px] leading-relaxed">{parts(g.links).map(p => typeof p === 'string' ? p : <a href={p[1]} class={inline}>{p[0]}</a>)}</p>}
             </div>
           ))}
         </div>
-      </section>
 
-      <!-- Timeline -->
-      <section class="bg-[#FAF8F5]">
-        <div class="hp-wrap hp-section">
-          <div class="hp-head-row">
-            <div class="hp-head">
-              <h2>Plan Your Wedding with a Step-by-Step Timeline</h2>
-              <p class="hp-lead">A wedding planning timeline helps you divide responsibilities according to the time remaining before the event. The exact schedule depends on your wedding date, location, budget, and the availability of vendors.</p>
-              <p class="hp-lead">Use these stages as a general starting point.</p>
-            </div>
-            <a href="/tools/timeline-generator" class="hp-btn hp-btn-primary shrink-0">Create Your Wedding Planning Timeline</a>
-          </div>
-          <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {stages.map(([stage, tasks]) => (
-              <li class="hp-card gap-3 p-5">
-                <h3 class="text-xl">{stage}</h3>
-                <ul class="list-disc space-y-1.5 pl-5">{tasks.map(t => <li class="hp-muted">{t}</li>)}</ul>
-              </li>
-            ))}
-          </ol>
-          <div class="mt-8 space-y-3">
-            <p class="hp-muted">Detailed guides: <a href="/blog/18-month-wedding-planning-timeline" class="hp-link">18-Month Wedding Planning Timeline</a> · <a href="/blog/14-month-wedding-planning-timeline" class="hp-link">14-Month Wedding Planning Timeline</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Popular resources -->
-      <section id="templates" class="hp-anchor hp-wrap hp-section">
-        <div class="hp-head">
-          <h2>Popular Wedding Planning Checklists and Tools</h2>
-          <p class="hp-lead">Not sure where to begin? Start with one of these popular planning resources.</p>
-        </div>
-        <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {popular.map(r => (
-            <li class="hp-card gap-3 p-5">
-              <h3 class="text-xl">{r.title}</h3>
-              <p class="hp-muted">{r.text}</p>
-              <a href={r.href} class="hp-link mt-auto">{r.label} <span class="sr-only">: {r.title}</span> →</a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Why -->
-      <section class="bg-[#FAF8F5]">
-        <div class="hp-wrap hp-section grid gap-10 lg:grid-cols-2">
-          <div class="space-y-5">
-            <h2>Why Use Our Wedding Planning Resources?</h2>
-            <p class="hp-lead">A clear planning system can make it easier to manage wedding tasks, deadlines, and expenses. Wedding Planning Checklists brings together different resources so you can choose the ones that match your requirements.</p>
-            <a href="/about-us" class="hp-link">About Wedding Planning Checklists →</a>
-          </div>
-          <ul class="divide-y divide-[#EAE5DF] border-y border-[#EAE5DF]">
-            {reasons.map(([t, d]) => (
-              <li class="py-4"><h3 class="text-lg">{t}</h3><p class="hp-muted mt-1">{d}</p></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <!-- Latest articles -->
-      <section class="hp-wrap hp-section">
-        <div class="hp-head-row">
-          <div class="hp-head">
-            <h2>Latest Wedding Articles</h2>
-          </div>
+        <div class="hp-head-row mt-16 !mb-6">
+          <div class="hp-head"><h2>Latest Wedding Articles</h2></div>
           <a href="/blog" class="hp-btn hp-btn-secondary shrink-0">View All Articles</a>
         </div>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="hm-posts" tabindex="0" role="region" aria-label="Latest wedding articles">
           {posts.map(p => (
-            <article class="hp-card overflow-hidden">
-              <img src={p.heroImage} width="800" height="500" loading="lazy" decoding="async" alt={p.heroImageAlt || p.title} class="aspect-[16/10] w-full bg-[#F4E8E6] object-cover" />
-              <div class="flex flex-1 flex-col gap-3 p-5">
-                <h3 class="text-xl">{p.title}</h3>
-                <p class="hp-muted line-clamp-3">{p.cardDescription || p.description}</p>
-                <a href={`/blog/${p.slug}`} class="hp-link mt-auto">Read More <span class="sr-only">: {p.title}</span> →</a>
-              </div>
+            <article>
+              <a href={`/blog/${p.slug}`}>
+                <img src={p.heroImage} width="800" height="500" loading="lazy" decoding="async" alt={p.heroImageAlt || p.title} />
+                <h3>{p.title}</h3>
+              </a>
+              <p class="hp-muted line-clamp-3">{p.cardDescription || p.description}</p>
+              <a href={`/blog/${p.slug}`} class="hp-link">Read More <span class="sr-only">: {p.title}</span></a>
             </article>
           ))}
         </div>
       </section>
 
+      <!-- Popular resources -->
+      <section id="templates" class="hp-anchor bg-[#FAF8F5]">
+        <div class="hp-wrap hp-section">
+          <div class="hp-head">
+            <h2>Popular Wedding Planning Checklists and Tools</h2>
+            <p class="hp-lead">Not sure where to begin? Start with one of these popular planning resources.</p>
+          </div>
+          <ul class="hm-popular">
+            {popular.map(r => (
+              <li>
+                <h3><a href={r.href} class="hm-title-link">{r.title}</a></h3>
+                <p class="hp-muted">{r.text}</p>
+                <a href={r.href} class={inline}>{r.label}<span class="sr-only">: {r.title}</span></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- About these resources -->
+      <section class="hp-wrap hp-section hm-split">
+        <div>
+          <h2>Why Use Our Wedding Planning Resources?</h2>
+          <p class="hp-lead mt-3">A clear planning system can make it easier to manage wedding tasks, deadlines, and expenses. Wedding Planning Checklists brings together different resources so you can choose the ones that match your requirements.</p>
+          <p class="hp-lead mt-3">A wedding planning checklist helps you organize these tasks in a clear order. Whether you are planning a large celebration, a small wedding, a destination event, or a traditional Pakistani or Indian wedding, the right checklist can help you keep track of what needs to be done.</p>
+          <p class="hp-lead mt-3">At Wedding Planning Checklists, you can find wedding checklists, planning timelines, online tools, and practical guides to help organize your plans. Start with a checklist that matches your wedding date, explore tools for managing important details, and use our guides when you need help with a particular decision.</p>
+          <a href="/about-us" class="hp-link mt-3">About Wedding Planning Checklists</a>
+        </div>
+        <ul class="hm-lines">
+          {reasons.map(([t, d]) => (
+            <li class="py-4"><h3 class="text-lg">{t}</h3><p class="hp-muted mt-1">{d}</p></li>
+          ))}
+        </ul>
+      </section>
+
       <!-- FAQ -->
-      <section class="bg-[#FAF8F5]">
+      <section id="faqs" class="hp-anchor bg-[#FAF8F5]">
         <div class="hp-section mx-auto max-w-3xl px-4 sm:px-6">
           <h2 class="mb-8 text-center">Wedding Planning Checklist FAQs</h2>
-          <div class="space-y-3">
+          <div class="hm-lines">
             {faqs.map(([q, a]) => (
-              <details class="group rounded-xl border border-[#EAE5DF] bg-white">
-                <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3 [&::-webkit-details-marker]:hidden">
+              <details class="group">
+                <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden">
                   <h3 class="text-lg">{q}</h3>
-                  <span aria-hidden="true" class="text-2xl text-[#8A5F4B] group-open:rotate-45">+</span>
+                  <span aria-hidden="true" class="hm-plus">+</span>
                 </summary>
-                <p class="px-5 pb-5 text-[15px] leading-relaxed">{parts(a).map(p => typeof p === 'string' ? p : <a href={p[1]} class="font-semibold text-[#8A5F4B] underline underline-offset-2">{p[0]}</a>)}</p>
+                <p class="pb-5 text-[15px] leading-relaxed">{parts(a).map(p => typeof p === 'string' ? p : <a href={p[1]} class={inline}>{p[0]}</a>)}</p>
               </details>
             ))}
           </div>
@@ -519,8 +538,8 @@ const schema = JSON.stringify({
       </section>
 
       <!-- Closing CTA (no email form: no subscription service is configured) -->
-      <section class="hp-wrap hp-section">
-        <div class="rounded-xl bg-[#F4E8E6] px-5 py-12 sm:px-10">
+      <section class="hm-end">
+        <div class="hp-wrap hp-section">
           <h2>Start Planning Your Wedding Today</h2>
           <div class="mt-4 max-w-2xl space-y-3 leading-relaxed">
             <p>Wedding planning becomes easier to manage when you know which tasks need attention and when they need to be completed.</p>
@@ -528,8 +547,8 @@ const schema = JSON.stringify({
             <p>Choose the resources that fit your plans and keep your wedding preparations organized from the first decision to the wedding day.</p>
           </div>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="/checklists" class="hp-btn hp-btn-primary">Find Your Wedding Checklist</a>
-            <a href="/tools" class="hp-btn hp-btn-secondary">Explore Wedding Planning Tools</a>
+            <a href="/checklists" class="hp-btn hp-btn-secondary">Find Your Wedding Checklist</a>
+            <a href="/tools" class="hp-btn hm-btn-ghost">Explore Wedding Planning Tools</a>
           </div>
         </div>
       </section>
@@ -547,7 +566,156 @@ const schema = JSON.stringify({
       }
       boxes.forEach(function (b) { b.addEventListener('change', update); });
       update();
+
+      // Date finder. Saves under the same key the checklist generator reads.
+      var KEY = 'wpc-wedding-date-v1';
+      var form = document.getElementById('date-finder');
+      var input = document.getElementById('finder-date');
+      var out = document.getElementById('finder-result');
+      var text = document.getElementById('finder-text');
+      var link = document.getElementById('finder-link');
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      input.min = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+      function show(save) {
+        out.hidden = false;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.value);
+        var date = m && new Date(+m[1], +m[2] - 1, +m[3]);
+        if (!date || date < today) {
+          text.textContent = date ? 'That date has passed. Choose a date from today onward.' : 'Choose your wedding date to see which checklist fits.';
+          link.parentNode.hidden = true;
+          return;
+        }
+        var days = Math.round((date - today) / 86400000);
+        var months = days / 30.44;
+        var pick = months >= 15 ? [18, 'Month'] : months >= 9 ? [12, 'Month'] : months >= 4.5 ? [6, 'Month'] : months >= 1.5 ? [3, 'Month'] : null;
+        var left = days === 0 ? 'Your wedding is today.' : days < 60 ? days + (days === 1 ? ' day' : ' days') + ' to go.' : 'About ' + Math.round(months) + ' months to go.';
+        text.textContent = left + ' Start here:';
+        link.parentNode.hidden = false;
+        link.href = pick ? '/checklists/' + pick[0] + '-month-wedding-planning-checklist' : '#last-minute';
+        link.textContent = pick ? pick[0] + '-Month Wedding Planning Checklist' : 'Last-Minute Wedding Checklist';
+        if (save) {
+          try {
+            var value = JSON.stringify(input.value);
+            localStorage.setItem(KEY, value);
+            // Updates the generator further down if it has already loaded
+            window.dispatchEvent(new StorageEvent('storage', { key: KEY, newValue: value }));
+          } catch (e) {}
+        }
+      }
+      form.addEventListener('submit', function (e) { e.preventDefault(); show(true); });
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || '""');
+        if (saved) { input.value = saved; show(false); }
+      } catch (e) {}
     })();
   </script>
 </BaseLayout>
 
+<style is:global>
+  /* Homepage only. Shared .hp rules live in styles/hp.css */
+  .hm .hm-inline { font-weight: 600; font-size: .9375rem; color: #7A503E; text-decoration: underline; text-decoration-color: #D9BFB2; text-underline-offset: 4px; }
+  .hm .hm-inline:hover { text-decoration-color: currentColor; }
+  .hm .hm-title-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hm-sub { font-size: 1.5rem; }
+  .hm-panel { border: 1px solid #EAE5DF; border-radius: 16px; padding: 1.25rem; }
+  .hm-lines > * + * { border-top: 1px solid #EAE5DF; }
+
+  .hm-hero { background: #FAF8F5; }
+  .hm-hero-grid { display: grid; gap: 2rem; padding-block: 2rem 2.5rem; align-items: center; }
+  .hm h1 { font-size: 2rem; line-height: 1.12; }
+  .hm-finder { margin-top: 1.75rem; display: grid; gap: .5rem; background: #fff; border: 1px solid #E3D3CB; border-radius: 16px; padding: 1.25rem; }
+  .hm-finder-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hm-finder input { flex: 1 1 11rem; min-width: 0; min-height: 3rem; border: 1px solid #B58A75; border-radius: 8px; padding-inline: .875rem; font-size: 1rem; background: #fff; }
+  .hm-finder-row .hp-btn { flex: 1 0 auto; }
+  .hm-result { border-top: 1px solid #EAE5DF; margin-top: .5rem; padding-top: .75rem; }
+  .hm-result-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .25rem; }
+  .hm-result-links[hidden] { display: none; }
+  .hm-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.25rem; }
+  .hm-hero-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 200px 200px 16px 16px; }
+  .hm-ticks { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.25rem; margin-top: 1rem; font-size: .875rem; font-weight: 500; }
+  .hm-ticks span { color: #8A5F4B; }
+
+  .hm-jump { border-block: 1px solid #EAE5DF; }
+  .hm-jump ul { display: flex; gap: 1.75rem; overflow-x: auto; scrollbar-width: none; }
+  .hm-jump a { display: block; white-space: nowrap; padding-block: .875rem; font-size: .9375rem; font-weight: 600; }
+  .hm-jump a:hover { color: #8A5F4B; }
+  .hm a:focus-visible, .hm summary:focus-visible, .hm input:focus-visible, .hm-posts:focus-visible { outline: 2px solid #292522; outline-offset: 2px; }
+
+  .hm-months { display: grid; gap: 1rem; }
+  .hm-months a { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: start; }
+  .hm-months img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+  .hm-months h4 { font-size: 1.125rem; line-height: 1.3; margin-bottom: .25rem; }
+  .hm-months a:hover h4 { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hm-split { display: grid; gap: 2rem; }
+  .hm-split > div > .hp-btn { display: inline-flex; }
+  .hm summary { display: flex; align-items: center; gap: 1rem; cursor: pointer; list-style: none; min-height: 3.5rem; padding-block: .75rem; }
+  .hm summary::-webkit-details-marker { display: none; }
+  .hm-plus { margin-left: auto; font-size: 1.5rem; line-height: 1; color: #8A5F4B; }
+  .hm details[open] > summary .hm-plus { transform: rotate(45deg); }
+  .hm-steps h3, .hm-line h3 { font-size: 1.1875rem; line-height: 1.3; }
+  .hm-steps > li { border-bottom: 1px solid #EAE5DF; }
+  .hm-num { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 99px; background: #F4E8E6; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+  .hm-step-body { display: grid; gap: .75rem; padding: 0 0 1.5rem 3.25rem; justify-items: start; }
+
+  .hm-tools { display: grid; border-top: 1px solid #DDD3CB; }
+  .hm-tools li { padding-block: 1.25rem; border-bottom: 1px solid #DDD3CB; }
+  .hm-tools h3 { font-size: 1.25rem; }
+  .hm-tools p { margin-block: .35rem .5rem; }
+
+  .hm-budget { display: grid; gap: 2rem; align-items: center; }
+  .hm-budget img { display: none; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+  .hm-amounts { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-block: .75rem 1.5rem; }
+  .hm-amounts a { display: block; text-align: center; padding-block: 1rem; border: 1px solid #B58A75; border-radius: 12px; font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; font-weight: 600; }
+  .hm-amounts a:hover { background: #F4E8E6; }
+
+  .hm-line { border-left: 2px solid #D9BFB2; padding-left: 1.5rem; }
+  .hm-line > li { position: relative; }
+  .hm-line > li::before { content: ''; position: absolute; left: calc(-1.5rem - 7px); top: 1.35rem; width: 12px; height: 12px; border-radius: 99px; background: #FAF8F5; border: 2px solid #8A5F4B; }
+  .hm-line > li:has(details[open])::before { background: #8A5F4B; }
+
+  .hm-guides { display: grid; gap: 2.5rem; }
+  .hm-guides > div { border-top: 2px solid #D9BFB2; padding-top: 1rem; }
+
+  .hm-posts { display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .75rem; }
+  .hm-posts article { position: relative; scroll-snap-align: start; }
+  .hm-posts img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #F4E8E6; margin-bottom: .75rem; }
+  .hm-posts h3 { font-size: 1.125rem; line-height: 1.35; margin-bottom: .5rem; }
+
+  .hm-popular { display: grid; gap: 0 2.5rem; }
+  .hm-popular li { border-top: 1px solid #DDD3CB; padding-block: 1rem; }
+  .hm-popular h3 { font-size: 1.125rem; }
+  .hm-popular p { margin-block: .25rem .5rem; }
+
+  .hm-end { background: #292522; color: #FAF8F5; }
+  .hm .hm-btn-ghost { border-color: #FAF8F5; color: #FAF8F5; }
+  .hm .hm-btn-ghost:hover { background: #FAF8F5; color: #292522; }
+  .hm .hm-end a:focus-visible { outline-color: #FAF8F5; }
+
+  @media (min-width: 640px) {
+    .hm h1 { font-size: 2.75rem; }
+    .hm-months { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .hm-tools { grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; }
+    .hm-amounts { grid-template-columns: repeat(4, 1fr); }
+    .hm-guides { grid-template-columns: repeat(2, 1fr); }
+    .hm-posts { grid-auto-columns: calc(50% - .5rem); }
+    .hm-popular { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .hm h1 { font-size: 3.125rem; }
+    .hm-hero-grid { grid-template-columns: 7fr 6fr; gap: 3.5rem; padding-block: 3rem; }
+    .hm-hero-img { aspect-ratio: 5 / 6; max-height: 36rem; }
+    .hm-jump ul { justify-content: center; }
+    .hm-months { grid-template-columns: repeat(4, 1fr); }
+    .hm-months a { grid-template-columns: 1fr; gap: .75rem; }
+    .hm-months img { aspect-ratio: 4 / 5; }
+    .hm-split { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+    .hm-budget { grid-template-columns: 4fr 7fr; gap: 4rem; }
+    .hm-budget img { display: block; }
+    .hm-guides { grid-template-columns: repeat(3, 1fr); }
+    .hm-posts { grid-auto-columns: calc(33.333% - .667rem); }
+    .hm-popular { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
